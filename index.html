@@ -878,18 +878,23 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
                                 <h3 class="font-bold text-slate-800">Manajemen &amp; Kontrol User Siswa</h3>
-                                <p class="text-xs text-slate-500">Kelola username/NIS dan password siswa untuk login ke Portal Curhat &amp; Jurnal KAIH.</p>
+                                <p class="text-xs text-slate-500">Akun siswa otomatis diambil dari Data Siswa (Username: <b>NIS</b>, Password awal: <b>123</b>).</p>
                             </div>
-                            <button onclick="openUserModal(null, 'Siswa')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-user-graduate"></i> Tambah Akun Siswa
-                            </button>
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="syncStudentUsers(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-rotate"></i> Sinkron dari Data Siswa
+                                </button>
+                                <button onclick="openUserModal(null, 'Siswa')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-user-graduate"></i> Tambah Akun Siswa
+                                </button>
+                            </div>
                         </div>
 
                         <div class="overflow-x-auto border border-slate-200 rounded-xl">
                             <table class="w-full text-sm text-left border-collapse">
-                                <thead class="bg-blue-50/70 text-slate-600 text-xs uppercase border-b border-slate-200">
+                                <thead class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
                                     <tr>
-                                        <th class="px-4 py-3 font-semibold">Nama Siswa &amp; NIS</th>
+                                        <th class="px-4 py-3 font-semibold">Nama &amp; NIS</th>
                                         <th class="px-4 py-3 font-semibold">Username</th>
                                         <th class="px-4 py-3 font-semibold">Password</th>
                                         <th class="px-4 py-3 font-semibold">Kelas</th>
@@ -908,8 +913,8 @@
 
     <!-- ==================== MODALS ==================== -->
     <!-- Modal Siswa -->
-    <div id="modal-siswa" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+    <div id="modal-siswa" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                 <h3 id="modal-siswa-title" class="font-bold text-slate-800">Tambah Siswa</h3>
                 <button onclick="closeModal('modal-siswa')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
@@ -918,40 +923,32 @@
                 <input type="hidden" id="siswa-id">
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">NIS *</label>
-                        <input id="siswa-nis" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">NIS *</label>
+                        <input id="siswa-nis" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Kelas *</label>
-                        <select id="siswa-kelas" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white outline-none">
-                            <option value="X">X</option>
-                            <option value="XI">XI</option>
-                            <option value="XII">XII</option>
-                        </select>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kelas *</label>
+                        <input id="siswa-kelas" required placeholder="X / XI / XII" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Nama Lengkap *</label>
-                    <input id="siswa-nama" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap *</label>
+                    <input id="siswa-nama" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Jenis Kelamin</label>
-                        <select id="siswa-jk" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white outline-none">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Kelamin</label>
+                        <select id="siswa-jk" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:border-teal-500">
                             <option value="L">Laki-laki (L)</option>
                             <option value="P">Perempuan (P)</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">No. HP</label>
-                        <input id="siswa-hp" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kontak / Wali</label>
+                        <input id="siswa-kontak" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500">
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Nama Orang Tua / Wali</label>
-                    <input id="siswa-ortu" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
-                </div>
-                <div class="pt-3 flex justify-end gap-2">
+                <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-siswa')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Batal</button>
                     <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Simpan</button>
                 </div>
@@ -959,230 +956,96 @@
         </div>
     </div>
 
-    <!-- Modal Agenda BK -->
-    <div id="modal-agenda" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+    <!-- Modal Agenda -->
+    <div id="modal-agenda" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                 <h3 class="font-bold text-slate-800">Tambah Agenda BK</h3>
                 <button onclick="closeModal('modal-agenda')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form onsubmit="saveAgenda(event)" class="p-5 space-y-3">
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Tanggal *</label>
-                    <input id="agenda-tanggal" type="date" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal *</label>
+                    <input id="agenda-tanggal" type="date" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Kategori *</label>
-                    <select id="agenda-kategori" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white outline-none focus:border-teal-500">
-                        <option value="Konseling">Konseling</option>
-                        <option value="Klasikal">Klasikal</option>
-                        <option value="Home Visit">Home Visit</option>
-                        <option value="Akademik">Akademik</option>
-                    </select>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Agenda *</label>
+                    <input id="agenda-judul" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Judul / Kegiatan *</label>
-                    <input id="agenda-judul" required placeholder="Contoh: Konseling Individu Kelas X" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan</label>
+                    <textarea id="agenda-ket" rows="2" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500"></textarea>
                 </div>
-                <div class="pt-3 flex justify-end gap-2">
+                <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-agenda')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Batal</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Simpan Agenda</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Simpan</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Modal Perilaku & Poin -->
-    <div id="modal-perilaku" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+    <!-- Modal Perilaku -->
+    <div id="modal-perilaku" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-                <h3 class="font-bold text-slate-800">Catat Perilaku &amp; Poin Siswa</h3>
+                <h3 class="font-bold text-slate-800">Catat Perilaku &amp; Poin</h3>
                 <button onclick="closeModal('modal-perilaku')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form onsubmit="savePerilaku(event)" class="p-5 space-y-3">
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Tanggal *</label>
-                    <input id="perilaku-tanggal" type="date" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal *</label>
+                    <input id="perilaku-tanggal" type="date" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Siswa *</label>
-                    <select id="perilaku-siswa" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white outline-none focus:border-teal-500"></select>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Siswa *</label>
+                    <select id="perilaku-siswa" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:border-teal-500"></select>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Jenis *</label>
-                        <select id="perilaku-jenis" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white outline-none focus:border-teal-500">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis *</label>
+                        <select id="perilaku-jenis" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:border-teal-500">
                             <option value="Prestasi">Prestasi (+)</option>
                             <option value="Pelanggaran">Pelanggaran (-)</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Poin *</label>
-                        <input id="perilaku-poin" type="number" min="1" value="10" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Poin *</label>
+                        <input id="perilaku-poin" type="number" min="1" required placeholder="Contoh: 10" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Keterangan / Uraian *</label>
-                    <textarea id="perilaku-ket" rows="3" required placeholder="Contoh: Juara 1 Lomba Pidato / Terlambat masuk kelas" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan *</label>
+                    <textarea id="perilaku-ket" rows="2" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500"></textarea>
                 </div>
-                <div class="pt-3 flex justify-end gap-2">
+                <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-perilaku')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Batal</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Simpan Catatan</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Modal Pemetaan Masalah -->
-    <div id="modal-pemetaan" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden max-h-[90vh] flex flex-col">
-            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-                <h3 id="modal-pemetaan-title" class="font-bold text-slate-800">Tambah Pemetaan Masalah</h3>
-                <button onclick="closeModal('modal-pemetaan')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form onsubmit="savePemetaan(event)" class="p-5 space-y-3 overflow-y-auto">
-                <input type="hidden" id="pm-id">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Tanggal *</label>
-                        <input id="pm-tanggal" type="date" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Siswa *</label>
-                        <select id="pm-siswa" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white outline-none focus:border-teal-500"></select>
-                    </div>
-                </div>
-                <div class="grid grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Bidang *</label>
-                        <select id="pm-bidang" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white outline-none focus:border-teal-500">
-                            <option value="Pribadi">Pribadi</option>
-                            <option value="Sosial">Sosial</option>
-                            <option value="Belajar">Belajar</option>
-                            <option value="Karir">Karir</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Urgensi *</label>
-                        <select id="pm-urgensi" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white outline-none focus:border-teal-500">
-                            <option value="Ringan">Ringan</option>
-                            <option value="Sedang">Sedang</option>
-                            <option value="Berat">Berat</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Status *</label>
-                        <select id="pm-status" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white outline-none focus:border-teal-500">
-                            <option value="Baru">Baru</option>
-                            <option value="Proses">Proses</option>
-                            <option value="Selesai">Selesai</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Deskripsi Masalah *</label>
-                    <textarea id="pm-masalah" rows="2" required placeholder="Jelaskan masalah yang dihadapi siswa..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500"></textarea>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Faktor Penyebab</label>
-                    <input id="pm-faktor" placeholder="Contoh: Kurang motivasi, lingkungan keluarga..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Rencana Tindak Lanjut *</label>
-                    <textarea id="pm-tindak" rows="2" required placeholder="Contoh: Konseling individu, komunikasi dengan orang tua..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500"></textarea>
-                </div>
-                <div class="pt-3 flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('modal-pemetaan')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Batal</button>
                     <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Simpan</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Modal Prosem -->
-    <div id="modal-prosem" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden max-h-[90vh] flex flex-col">
-            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-                <h3 id="modal-prosem-title" class="font-bold text-slate-800">Tambah Program Semester (Prosem)</h3>
-                <button onclick="closeModal('modal-prosem')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form onsubmit="saveProsem(event)" class="p-5 space-y-3 overflow-y-auto">
-                <input type="hidden" id="prosem-id">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Semester *</label>
-                        <select id="prosem-semester" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white outline-none">
-                            <option value="Ganjil">Ganjil</option>
-                            <option value="Genap">Genap</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Bulan *</label>
-                        <input id="prosem-bulan" required placeholder="Contoh: Juli 2025" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none">
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Minggu Ke- *</label>
-                        <input id="prosem-minggu" required placeholder="Contoh: 1 - 2" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Bidang Layanan *</label>
-                        <select id="prosem-bidang" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white outline-none">
-                            <option value="Pribadi">Pribadi</option>
-                            <option value="Sosial">Sosial</option>
-                            <option value="Belajar">Belajar</option>
-                            <option value="Karir">Karir</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Topik / Kegiatan *</label>
-                    <input id="prosem-topik" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Jenis Layanan *</label>
-                        <input id="prosem-jenis" required placeholder="Klasikal / Konseling" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Sasaran *</label>
-                        <input id="prosem-sasaran" required placeholder="Kelas X, XI, XII" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Keterangan</label>
-                    <input id="prosem-ket" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none">
-                </div>
-                <div class="pt-3 flex justify-end gap-2">
-                    <button type="button" onclick="closeModal('modal-prosem')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Batal</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Simpan</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Modal Curhat (Simulasi / Input dari Dashboard) -->
-    <div id="modal-curhat" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+    <!-- Modal Curhat -->
+    <div id="modal-curhat" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                 <h3 class="font-bold text-slate-800">Simulasi Curhat Siswa</h3>
                 <button onclick="closeModal('modal-curhat')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form onsubmit="saveCurhat(event)" class="p-5 space-y-3">
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Siswa *</label>
-                    <select id="curhat-siswa" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white outline-none focus:border-teal-500"></select>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Siswa *</label>
+                    <select id="curhat-siswa" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:border-teal-500"></select>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Topik *</label>
-                    <input id="curhat-topik" required placeholder="Contoh: Adaptasi Sekolah" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Topik *</label>
+                    <input id="curhat-topik" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Pesan Curhat *</label>
-                    <textarea id="curhat-pesan" rows="3" required placeholder="Tulis pesan curhat siswa..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Pesan *</label>
+                    <textarea id="curhat-pesan" rows="3" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500"></textarea>
                 </div>
-                <div class="pt-3 flex justify-end gap-2">
+                <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-curhat')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Batal</button>
                     <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Kirim</button>
                 </div>
@@ -1190,80 +1053,144 @@
         </div>
     </div>
 
-    <!-- Modal Balas Curhat (Guru BK) -->
-    <div id="modal-balas-curhat" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+    <!-- Modal Balas Curhat -->
+    <div id="modal-balas-curhat" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                 <h3 class="font-bold text-slate-800">Balas Curhat Siswa</h3>
                 <button onclick="closeModal('modal-balas-curhat')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form onsubmit="saveBalasCurhat(event)" class="p-5 space-y-3">
                 <input type="hidden" id="balas-curhat-id">
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
-                    <div class="font-bold text-slate-800" id="balas-curhat-topik">Topik</div>
-                    <div class="text-slate-500" id="balas-curhat-siswa">Siswa</div>
-                    <p class="text-slate-700 pt-1" id="balas-curhat-pesan">Pesan siswa</p>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                    <div id="balas-curhat-topik" class="text-xs font-bold text-slate-800"></div>
+                    <div id="balas-curhat-siswa" class="text-[11px] text-slate-500"></div>
+                    <p id="balas-curhat-pesan" class="text-xs text-slate-700 pt-1"></p>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Balasan Guru BK *</label>
-                    <textarea id="balas-curhat-isi" rows="4" required placeholder="Tuliskan arahan, dukungan, atau jadwal konseling lanjutan..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Balasan Guru BK *</label>
+                    <textarea id="balas-curhat-isi" rows="4" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500"></textarea>
                 </div>
-                <div class="pt-3 flex justify-end gap-2">
+                <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-balas-curhat')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Batal</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold flex items-center gap-1.5">
-                        <i class="fa-solid fa-paper-plane"></i> Kirim Balasan
-                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Kirim Balasan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Pemetaan Masalah -->
+    <div id="modal-pemetaan" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-xl overflow-hidden max-h-[90vh] overflow-y-auto">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 id="modal-pemetaan-title" class="font-bold text-slate-800">Tambah Pemetaan Masalah</h3>
+                <button onclick="closeModal('modal-pemetaan')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="savePemetaan(event)" class="p-5 space-y-3">
+                <input type="hidden" id="pm-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal *</label>
+                        <input id="pm-tanggal" type="date" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:border-teal-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Siswa *</label>
+                        <select id="pm-siswa" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:border-teal-500"></select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Bidang</label>
+                        <select id="pm-bidang" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                            <option value="Pribadi">Pribadi</option>
+                            <option value="Sosial">Sosial</option>
+                            <option value="Belajar">Belajar</option>
+                            <option value="Karir">Karir</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Urgensi</label>
+                        <select id="pm-urgensi" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                            <option value="Ringan">Ringan</option>
+                            <option value="Sedang">Sedang</option>
+                            <option value="Berat">Berat</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+                        <select id="pm-status" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                            <option value="Baru">Baru</option>
+                            <option value="Proses">Proses</option>
+                            <option value="Selesai">Selesai</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Masalah *</label>
+                    <textarea id="pm-masalah" rows="2" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Faktor Penyebab</label>
+                    <input id="pm-faktor" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tindak Lanjut *</label>
+                    <textarea id="pm-tindak" rows="2" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl"></textarea>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('modal-pemetaan')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Simpan</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- Modal Prota -->
-    <div id="modal-prota" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden max-h-[90vh] flex flex-col">
-            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+    <div id="modal-prota" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-xl overflow-hidden max-h-[90vh] overflow-y-auto">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                 <h3 id="modal-prota-title" class="font-bold text-slate-800">Tambah Program Tahunan (Prota)</h3>
                 <button onclick="closeModal('modal-prota')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <form onsubmit="saveProta(event)" class="p-5 space-y-3 overflow-y-auto">
+            <form onsubmit="saveProta(event)" class="p-5 space-y-3">
                 <input type="hidden" id="prota-id">
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Bulan *</label>
-                        <input id="prota-bulan" required placeholder="Contoh: Juli 2025" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Bulan *</label>
+                        <input id="prota-bulan" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Bidang Layanan *</label>
-                        <input id="prota-bidang" required placeholder="Pribadi / Sosial / Belajar / Karir" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Bidang Layanan *</label>
+                        <input id="prota-bidang" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Topik Layanan *</label>
-                    <input id="prota-topik" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Topik Layanan *</label>
+                    <input id="prota-topik" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Tujuan Layanan *</label>
-                    <textarea id="prota-tujuan" rows="2" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tujuan Layanan *</label>
+                    <textarea id="prota-tujuan" rows="2" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl"></textarea>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Metode Layanan *</label>
-                        <input id="prota-metode" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Metode *</label>
+                        <input id="prota-metode" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Sasaran Layanan *</label>
-                        <input id="prota-sasaran" required placeholder="Siswa kelas X, XI, XII" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Sasaran *</label>
+                        <input id="prota-sasaran" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Indikator Keberhasilan *</label>
-                    <textarea id="prota-indikator" rows="2" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Indikator Keberhasilan *</label>
+                    <input id="prota-indikator" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Keterangan</label>
-                    <input id="prota-ket" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan</label>
+                    <input id="prota-ket" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
                 </div>
-                <div class="pt-3 flex justify-end gap-2">
+                <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-prota')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Batal</button>
                     <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Simpan</button>
                 </div>
@@ -1271,648 +1198,312 @@
         </div>
     </div>
 
-    <!-- Modal User BK (Admin) -->
-    <div id="modal-user" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
+    <!-- Modal Prosem -->
+    <div id="modal-prosem" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-xl overflow-hidden max-h-[90vh] overflow-y-auto">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-                <h3 id="modal-user-title" class="font-bold text-slate-800">Tambah Akun Guru BK</h3>
+                <h3 id="modal-prosem-title" class="font-bold text-slate-800">Tambah Program Semester (Prosem)</h3>
+                <button onclick="closeModal('modal-prosem')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveProsem(event)" class="p-5 space-y-3">
+                <input type="hidden" id="prosem-id">
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Semester</label>
+                        <select id="prosem-semester" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                            <option value="Ganjil">Ganjil</option>
+                            <option value="Genap">Genap</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Bulan *</label>
+                        <input id="prosem-bulan" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Minggu *</label>
+                        <input id="prosem-minggu" required placeholder="M1" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Bidang</label>
+                        <select id="prosem-bidang" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
+                            <option value="Pribadi">Pribadi</option>
+                            <option value="Sosial">Sosial</option>
+                            <option value="Belajar">Belajar</option>
+                            <option value="Karir">Karir</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Layanan *</label>
+                        <input id="prosem-jenis" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Topik / Kegiatan *</label>
+                    <input id="prosem-topik" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Sasaran *</label>
+                        <input id="prosem-sasaran" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan</label>
+                        <input id="prosem-ket" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                    </div>
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('modal-prosem')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal User -->
+    <div id="modal-user" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 id="modal-user-title" class="font-bold text-slate-800">Tambah Akun</h3>
                 <button onclick="closeModal('modal-user')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form onsubmit="saveUser(event)" class="p-5 space-y-3">
                 <input type="hidden" id="user-id">
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">Nama Lengkap *</label>
-                    <input id="user-nama" required placeholder="Contoh: Andi Wijaya, S.Pd." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 mb-1">NIP</label>
-                    <input id="user-nip" placeholder="Contoh: 19900101 201801 1 001" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap *</label>
+                    <input id="user-nama" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Username *</label>
-                        <input id="user-username" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">NIP / NIS</label>
+                        <input id="user-nip" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
                     </div>
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Password *</label>
-                        <input id="user-password" required value="bk123" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Peran *</label>
-                        <select id="user-role" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white outline-none focus:border-teal-500">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Peran</label>
+                        <select id="user-role" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
                             <option value="Guru BK">Guru BK</option>
                             <option value="Koordinator BK">Koordinator BK</option>
                             <option value="Siswa">Siswa</option>
                         </select>
                     </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-medium text-slate-700 mb-1">Rombel / Kelas *</label>
-                        <input id="user-rombel" required placeholder="Contoh: X / XI & XII / Semua Kelas" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl outline-none focus:border-teal-500">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Username *</label>
+                        <input id="user-username" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Password *</label>
+                        <input id="user-password" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
                     </div>
                 </div>
-                <div class="pt-3 flex justify-end gap-2">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Rombel / Kelas *</label>
+                    <input id="user-rombel" required placeholder="Contoh: X atau Semua Kelas" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">
+                </div>
+                <div class="pt-2 flex justify-end gap-2">
                     <button type="button" onclick="closeModal('modal-user')" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600">Batal</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Simpan Akun</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Simpan</button>
                 </div>
             </form>
         </div>
     </div>
 
     <script>
-        // ==================== DEFAULT DATA & STORAGE ====================
-        const STORAGE_KEY = 'sibk_data_v3';
-        const USERS_KEY = 'sibk_users_v3';
-        const SESSION_KEY = 'sibk_session_v3';
-        const BASE_KELAS_LIST = ['X', 'XI', 'XII'];
-
-        // ==================== KONFIGURASI SUPABASE ====================
-        const SUPABASE_URL = 'https://vsuqojcfmzwbequhitfr.supabase.co/rest/v1/';
-        // Ganti teks di bawah ini dengan Publishable key lengkap dari Supabase (Settings -> API Keys)
-        const SUPABASE_ANON_KEY = 'sb_publishable_TcAFU9NZycjVfcc93DBfgw_-v_CE4jB';
-        const sbClient = (window.supabase && !SUPABASE_ANON_KEY.includes('TEMPEL_KEY'))
-            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-            : null;
+        // ==================== STORAGE & DEFAULT DATA ====================
+        const STORAGE_KEY = 'sibk_db_v1';
+        const USERS_KEY = 'sibk_users_v1';
+        const SESSION_KEY = 'sibk_session_v1';
 
         const defaultUsers = [
-            { id: 'u1', username: 'admin', password: 'admin123', nama: 'Sumber Lestari', nip: '-', role: 'Koordinator BK', rombel: 'Semua Kelas', active: true },
-            { id: 'u2', username: 'bk1', password: 'bk123', nama: 'Riska Ratnasari, S.Pd.', nip: '-', role: 'Guru BK', rombel: 'X', active: true },
-            { id: 'u3', username: 'bk2', password: 'bk123', nama: 'Rina Melati, S.Psi.', nip: '19940320 202012 2 008', role: 'Guru BK', rombel: 'XI & XII', active: true },
-            { id: 'u4', username: '2024001', password: '123', nama: 'Budi Santoso', nip: '2024001', role: 'Siswa', rombel: 'XII', active: true },
-            { id: 'u5', username: '2024003', password: '123', nama: 'Rizky Pratama', nip: '2024003', role: 'Siswa', rombel: 'X', active: true }
+            { id: 'u1', username: 'admin', password: 'admin123', nama: 'Koordinator BK (Admin)', nip: '198001012005011001', role: 'Koordinator BK', rombel: 'Semua Kelas', active: true },
+            { id: 'u2', username: 'bk1', password: 'bk123', nama: 'Guru BK 1', nip: '198505122010012002', role: 'Guru BK', rombel: 'X', active: true },
+            { id: 'u3', username: 'bk2', password: 'bk123', nama: 'Guru BK 2', nip: '199008202015011003', role: 'Guru BK', rombel: 'XI, XII', active: true },
+            { id: 'u_s_s1', username: '2024001', password: '123', nama: 'Budi Santoso', nip: '2024001', role: 'Siswa', rombel: 'X', active: true },
+            { id: 'u_s_s3', username: '2024003', password: '123', nama: 'Rizky Pratama', nip: '2024003', role: 'Siswa', rombel: 'XI', active: true }
         ];
 
         const defaultData = {
             siswa: [
-                { id: 's1', nis: '2024001', nama: 'Budi Santoso', kelas: 'XII', jk: 'L', hp: '081234567801', ortu: 'Hendra Santoso', poinPrestasi: 10, poinPelanggaran: 5 },
-                { id: 's2', nis: '2024002', nama: 'Siti Aminah', kelas: 'XI', jk: 'P', hp: '081234567802', ortu: 'Ahmad Fauzi', poinPrestasi: 25, poinPelanggaran: 0 },
-                { id: 's3', nis: '2024003', nama: 'Rizky Pratama', kelas: 'X', jk: 'L', hp: '081234567803', ortu: 'Slamet Riyadi', poinPrestasi: 0, poinPelanggaran: 15 },
-                { id: 's4', nis: '2024004', nama: 'Dewi Lestari', kelas: 'XII', jk: 'P', hp: '081234567804', ortu: 'Bambang W.', poinPrestasi: 15, poinPelanggaran: 0 },
-                { id: 's5', nis: '2024005', nama: 'Andi Wijaya', kelas: 'XI', jk: 'L', hp: '081234567805', ortu: 'Surya Wijaya', poinPrestasi: 5, poinPelanggaran: 5 },
-                { id: 's6', nis: '2024006', nama: 'Nadia Putri', kelas: 'X', jk: 'P', hp: '081234567806', ortu: 'Agus Salim', poinPrestasi: 20, poinPelanggaran: 0 }
+                { id: 's1', nis: '2024001', nama: 'Budi Santoso', kelas: 'X', jk: 'L', kontak: '081234567890', poin: 10 },
+                { id: 's2', nis: '2024002', nama: 'Siti Aminah', kelas: 'X', jk: 'P', kontak: '081298765432', poin: 25 },
+                { id: 's3', nis: '2024003', nama: 'Rizky Pratama', kelas: 'XI', jk: 'L', kontak: '082111223344', poin: -5 },
+                { id: 's4', nis: '2024004', nama: 'Dewi Lestari', kelas: 'XII', jk: 'P', kontak: '085233445566', poin: 15 }
             ],
             absensi: {},
-            kaih: {},
             perilaku: [
-                { id: 'p1', tanggal: '2026-12-28', siswaId: 's2', jenis: 'Prestasi', poin: 25, ket: 'Juara 1 Lomba Pidato' },
-                { id: 'p2', tanggal: '2026-12-27', siswaId: 's3', jenis: 'Pelanggaran', poin: 15, ket: 'Terlambat 3 kali berturut-turut' }
-            ],
-            agenda: [
-                { id: 'a1', tanggal: '2026-12-29', kategori: 'Konseling', judul: 'Konseling Individu Rizky' },
-                { id: 'a2', tanggal: '2026-12-30', kategori: 'Klasikal', judul: 'Bimbingan Karir Kelas XII' },
-                { id: 'a3', tanggal: '2026-12-18', kategori: 'Home Visit', judul: 'Kunjungan Rumah Siswa X' },
-                { id: 'a4', tanggal: '2026-12-22', kategori: 'Akademik', judul: 'Rapat Evaluasi Semester' }
+                { id: 'p1', tanggal: new Date().toISOString().split('T')[0], siswaId: 's2', jenis: 'Prestasi', keterangan: 'Juara 1 Lomba Pidato', poin: 25 },
+                { id: 'p2', tanggal: new Date().toISOString().split('T')[0], siswaId: 's3', jenis: 'Pelanggaran', keterangan: 'Terlambat masuk sekolah', poin: -5 }
             ],
             curhat: [
-                { id: 'c1', siswaId: 's3', topik: 'Adaptasi Sekolah', pesan: 'Saya masih merasa kesulitan mengatur waktu belajar di kelas X.', tanggal: '2026-12-29', read: false },
-                { id: 'c2', siswaId: 's2', topik: 'Rencana Kuliah', pesan: 'Ingin berdiskusi tentang jurusan yang cocok setelah lulus nanti.', tanggal: '2026-12-28', read: false }
+                { id: 'c1', siswaId: 's1', topik: 'Kesulitan Fokus Belajar', pesan: 'Saya merasa sulit konsentrasi saat belajar matematika di kelas.', tanggal: new Date().toISOString().split('T')[0], read: false }
+            ],
+            agenda: [
+                { id: 'a1', tanggal: new Date().toISOString().split('T')[0], judul: 'Bimbingan Klasikal Kelas X', ket: 'Adaptasi lingkungan sekolah' }
             ],
             pemetaan: [
-                { id: 'pm1', tanggal: '2026-12-27', siswaId: 's3', bidang: 'Belajar', urgensi: 'Sedang', status: 'Proses', masalah: 'Sering terlambat dan sulit fokus saat pelajaran pagi', faktor: 'Tidur terlalu malam bermain gawai', tindakLanjut: 'Konseling individu dan pembuatan jadwal belajar harian' },
-                { id: 'pm2', tanggal: '2026-12-26', siswaId: 's2', bidang: 'Karir', urgensi: 'Ringan', status: 'Selesai', masalah: 'Masih bingung memilih jurusan kuliah antara Psikologi atau Hukum', faktor: 'Kurang informasi prospek karir', tindakLanjut: 'Pemberian layanan informasi dan tes minat bakat' }
+                { id: 'pm1', tanggal: new Date().toISOString().split('T')[0], siswaId: 's3', bidang: 'Belajar', urgensi: 'Sedang', status: 'Proses', masalah: 'Sering terlambat di jam pertama', faktor: 'Tidur terlalu malam', tindakLanjut: 'Konseling individu dan koordinasi wali kelas' }
             ],
             prota: [
-                {
-                    id: 'pr1', bulan: 'Juli 2025', bidang: 'Orientasi & Adaptasi',
-                    topik: 'Pengenalan Lingkungan Sekolah (PLS) dan Budaya Akademik',
-                    tujuan: 'Siswa baru mampu beradaptasi dengan lingkungan sekolah dan memahami budaya akademik SMA Negeri 1 Terusan Nunyai.',
-                    metode: 'Orientasi kelompok, Diskusi interaktif, Penjelasan tata tertib.',
-                    sasaran: 'Siswa kelas X',
-                    indikator: 'Siswa menunjukkan sikap positif terhadap sekolah dan memahami peraturan.',
-                    ket: 'Kerjasama dengan panitia PLS.'
-                },
-                {
-                    id: 'pr2', bulan: 'Juli 2025', bidang: 'Pribadi',
-                    topik: 'Pengelolaan Diri dan Motivasi Belajar',
-                    tujuan: 'Siswa mampu mengidentifikasi potensi diri dan meningkatkan motivasi belajar.',
-                    metode: 'Layanan informasi, Diskusi kelompok, Penugasan mandiri.',
-                    sasaran: 'Siswa kelas X, XI, XII',
-                    indikator: 'Siswa dapat membuat daftar potensi diri dan menetapkan tujuan belajar.',
-                    ket: ''
-                },
-                {
-                    id: 'pr3', bulan: 'Agustus 2025', bidang: 'Belajar',
-                    topik: 'Strategi Belajar Efektif dan Efisien',
-                    tujuan: 'Siswa mampu menerapkan berbagai strategi belajar yang efektif untuk meningkatkan prestasi.',
-                    metode: 'Bimbingan kelompok, Studi kasus, Latihan praktis.',
-                    sasaran: 'Siswa kelas X, XI, XII',
-                    indikator: 'Peningkatan nilai rata-rata mata pelajaran tertentu.',
-                    ket: 'Dapat berkolaborasi dengan guru mata pelajaran.'
-                },
-                {
-                    id: 'pr4', bulan: 'Agustus 2025', bidang: 'Sosial',
-                    topik: 'Keterampilan Komunikasi dan Interaksi Sosial Positif',
-                    tujuan: 'Siswa mampu mengembangkan keterampilan berkomunikasi secara efektif dan membangun hubungan sosial yang positif.',
-                    metode: 'Permainan peran (role play), Diskusi interaktif, Penugasan kelompok.',
-                    sasaran: 'Siswa kelas X, XI',
-                    indikator: 'Siswa aktif berpartisipasi dalam diskusi dan menunjukkan sikap empati.',
-                    ket: ''
-                }
+                { id: 'pr1', bulan: 'Juli', bidang: 'Pribadi', topik: 'Orientasi Layanan BK', tujuan: 'Siswa mengenal layanan BK di sekolah', metode: 'Klasikal', sasaran: 'Kelas X', indikator: 'Siswa memahami prosedur konseling', ket: 'Terlaksana' }
             ],
             prosem: [
-                { id: 'ps1', semester: 'Ganjil', bulan: 'Juli 2025', minggu: '2', bidang: 'Pribadi', topik: 'Pengenalan Lingkungan Sekolah & Tata Tertib', jenis: 'Layanan Orientasi', sasaran: 'Kelas X', ket: 'MPLS' },
-                { id: 'ps2', semester: 'Ganjil', bulan: 'Agustus 2025', minggu: '1 - 2', bidang: 'Belajar', topik: 'Strategi Belajar Efektif & Manajemen Waktu', jenis: 'Bimbingan Klasikal', sasaran: 'Kelas X, XI, XII', ket: '' },
-                { id: 'ps3', semester: 'Ganjil', bulan: 'September 2025', minggu: '3', bidang: 'Sosial', topik: 'Anti-Perundungan (Bullying) & Empati', jenis: 'Bimbingan Kelompok', sasaran: 'Kelas X, XI', ket: '' },
-                { id: 'ps4', semester: 'Genap', bulan: 'Januari 2026', minggu: '2', bidang: 'Karir', topik: 'Perencanaan Studi Lanjut & Pemilihan Jurusan', jenis: 'Layanan Informasi', sasaran: 'Kelas XII', ket: 'Persiapan SNBP/SNBT' }
-            ]
+                { id: 'ps1', semester: 'Ganjil', bulan: 'Juli', minggu: 'M2', bidang: 'Pribadi', topik: 'MPLS & Pengenalan BK', jenis: 'Layanan Dasar', sasaran: 'Kelas X', ket: 'Terjadwal' }
+            ],
+            kaih: {}
         };
 
-        let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(defaultData);
-        let users = JSON.parse(localStorage.getItem(USERS_KEY)) || structuredClone(defaultUsers);
-        let currentUser = JSON.parse(localStorage.getItem(SESSION_KEY)) || null;
-        let calYear = new Date().getFullYear();
-        let calMonth = new Date().getMonth();
+        let users = [];
+        let db = {};
+        let currentUser = null;
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
 
-        async function saveDB() {
+        function loadDB() {
+            try {
+                const rawDb = localStorage.getItem(STORAGE_KEY);
+                db = rawDb ? JSON.parse(rawDb) : structuredClone(defaultData);
+            } catch (e) {
+                db = structuredClone(defaultData);
+            }
+            try {
+                const rawUsers = localStorage.getItem(USERS_KEY);
+                users = rawUsers ? JSON.parse(rawUsers) : structuredClone(defaultUsers);
+            } catch (e) {
+                users = structuredClone(defaultUsers);
+            }
+        }
+
+        function saveDB() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-            if (!sbClient) return;
-            try {
-                await sbClient.from('sibk_store').upsert({
-                    id: 'main',
-                    data: db,
-                    updated_at: new Date().toISOString()
-                });
-            } catch (err) {
-                console.error('Gagal sinkron db ke Supabase:', err);
-            }
         }
 
-        async function saveUsers() {
+        function saveUsers() {
             localStorage.setItem(USERS_KEY, JSON.stringify(users));
-            if (!sbClient) return;
-            try {
-                await sbClient.from('sibk_users').upsert({
-                    id: 'main',
-                    data: users,
-                    updated_at: new Date().toISOString()
-                });
-            } catch (err) {
-                console.error('Gagal sinkron users ke Supabase:', err);
-            }
         }
 
-        async function syncFromSupabase() {
-            if (!sbClient) return;
-            try {
-                const { data: storeRow } = await sbClient
-                    .from('sibk_store')
-                    .select('data')
-                    .eq('id', 'main')
-                    .maybeSingle();
-
-                if (storeRow && storeRow.data && Object.keys(storeRow.data).length > 0) {
-                    db = storeRow.data;
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-                } else {
-                    await saveDB();
-                }
-
-                const { data: userRow } = await sbClient
-                    .from('sibk_users')
-                    .select('data')
-                    .eq('id', 'main')
-                    .maybeSingle();
-
-                if (userRow && Array.isArray(userRow.data) && userRow.data.length > 0) {
-                    users = userRow.data;
-                    localStorage.setItem(USERS_KEY, JSON.stringify(users));
-                } else {
-                    await saveUsers();
-                }
-            } catch (err) {
-                console.warn('Mode offline / gagal memuat dari Supabase:', err);
-            }
-        }
-
-        // ==================== HELPER ROLE & ROMBEL ====================
-        function isAdmin() {
-            return currentUser && (currentUser.role === 'Koordinator BK' || currentUser.rombel.toLowerCase().includes('semua'));
-        }
-
-        function isKelasAllowed(kelas) {
-            if (!currentUser) return false;
-            if (isAdmin()) return true;
-            const norm = s => String(s || '').toUpperCase().replace(/KELAS/g, '').trim();
-            const target = norm(kelas);
-            const tokens = norm(currentUser.rombel).split(/[,&/]|\bDAN\b/).map(t => t.trim()).filter(Boolean);
-            return tokens.some(t => t === target);
-        }
-
-        function getFilteredSiswaByRole() {
-            return db.siswa.filter(s => isKelasAllowed(s.kelas));
-        }
-
-        function getAllowedKelasList() {
-            const set = new Set([...BASE_KELAS_LIST, ...db.siswa.map(s => s.kelas)]);
-            return [...set].filter(k => isKelasAllowed(k));
-        }
-
-        function updateKelasDropdowns() {
-            const allowed = getAllowedKelasList();
-            ['filter-kelas-siswa', 'absensi-kelas', 'kaih-kelas'].forEach(id => {
-                const el = document.getElementById(id);
-                if (!el) return;
-                const val = el.value;
-                el.innerHTML = `<option value="">${isAdmin() ? 'Semua Kelas' : 'Semua Rombel Saya'}</option>` +
-                    allowed.map(k => `<option value="${k}">${k}</option>`).join('');
-                el.value = allowed.includes(val) ? val : '';
-            });
-            const siswaKelas = document.getElementById('siswa-kelas');
-            if (siswaKelas) {
-                siswaKelas.innerHTML = allowed.map(k => `<option value="${k}">${k}</option>`).join('');
-            }
-        }
-
-        // ==================== TOAST & MODAL ====================
         function showToast(msg, type = 'success') {
-            const c = document.getElementById('toast-container');
-            const color = type === 'error' ? 'bg-rose-600' : 'bg-slate-900';
+            const container = document.getElementById('toast-container');
+            if (!container) return;
             const el = document.createElement('div');
-            el.className = `${color} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 pointer-events-auto`;
-            el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation text-rose-200' : 'fa-circle-check text-teal-400'}"></i><span>${msg}</span>`;
-            c.appendChild(el);
+            el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold text-white flex items-center gap-2 transition ${type === 'error' ? 'bg-rose-600' : 'bg-slate-900'}`;
+            el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation text-rose-200' : 'fa-circle-check text-emerald-400'}"></i><span>${msg}</span>`;
+            container.appendChild(el);
             setTimeout(() => el.remove(), 3000);
         }
 
         function openModal(id) {
-            const m = document.getElementById(id);
-            if (!m) return;
-            m.classList.remove('hidden');
-            m.classList.add('flex');
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('hidden');
         }
+
         function closeModal(id) {
-            const m = document.getElementById(id);
-            if (!m) return;
-            m.classList.add('hidden');
-            m.classList.remove('flex');
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
         }
 
-        // ==================== AUTH ====================
-        let currentStudent = null;
-
-        const KAIH_LABELS = [
-            { key: 'bangunPagi', label: 'Bangun Pagi', icon: 'fa-sun' },
-            { key: 'beribadah', label: 'Beribadah', icon: 'fa-mosque' },
-            { key: 'olahraga', label: 'Berolahraga', icon: 'fa-person-running' },
-            { key: 'makanSehat', label: 'Makan Sehat & Bergizi', icon: 'fa-apple-whole' },
-            { key: 'belajar', label: 'Gemar Belajar', icon: 'fa-book-open' },
-            { key: 'bermasyarakat', label: 'Bermasyarakat', icon: 'fa-hands-helping' },
-            { key: 'tidurCepat', label: 'Tidur Cepat', icon: 'fa-moon' }
-        ];
-
-        function switchLoginMode(mode) {
-            const isSiswa = mode === 'siswa';
-            document.getElementById('login-error').classList.add('hidden');
-            document.getElementById('login-form').classList.toggle('hidden', isSiswa);
-            document.getElementById('guru-demo-box').classList.toggle('hidden', isSiswa);
-            document.getElementById('student-login-form').classList.toggle('hidden', !isSiswa);
-
-            document.getElementById('login-tab-guru').className = !isSiswa
-                ? 'py-2 rounded-lg text-xs font-bold bg-white text-teal-700 shadow-sm transition'
-                : 'py-2 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-700 transition';
-            document.getElementById('login-tab-siswa').className = isSiswa
-                ? 'py-2 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-sm transition'
-                : 'py-2 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-700 transition';
-        }
-
-        function fillStudentDemo(nis, pass = '123') {
-            document.getElementById('login-nis').value = nis;
-            const passEl = document.getElementById('login-student-password');
-            if (passEl) passEl.value = pass;
-        }
-
-        function handleStudentLogin(e) {
-            e.preventDefault();
-            const username = document.getElementById('login-nis').value.trim();
-            const password = document.getElementById('login-student-password').value;
-            const errBox = document.getElementById('login-error');
-            const errText = document.getElementById('login-error-text');
-
-            // Cek akun siswa berdasarkan Username/NIS dan Password
-            const studentUser = users.find(u => u.role === 'Siswa' && (u.username === username || u.nip === username) && u.password === password);
-            if (!studentUser) {
-                errText.textContent = `Username/NIS atau password siswa salah. Contoh: 2024001 / 123.`;
-                errBox.classList.remove('hidden');
-                return;
-            }
-            if (studentUser.active === false) {
-                errText.textContent = `Akun siswa "${username}" sedang dinonaktifkan oleh Admin.`;
-                errBox.classList.remove('hidden');
-                return;
-            }
-
-            // Cocokkan dengan data siswa agar terhubung ke rombel Guru BK
-            let found = db.siswa.find(s => s.nis === studentUser.username || s.nis === studentUser.nip);
-            if (!found) {
-                found = {
-                    id: studentUser.id,
-                    nis: studentUser.username,
-                    nama: studentUser.nama,
-                    kelas: studentUser.rombel
-                };
-            }
-
-            errBox.classList.add('hidden');
-            openStudentPortal(found, false);
-        }
-
-        function openStudentPortal(siswaObj = null, showSelector = false) {
-            currentStudent = siswaObj || db.siswa[0] || null;
-            document.getElementById('login-screen').classList.add('hidden');
-            document.getElementById('app-wrapper').classList.add('hidden');
-            document.getElementById('sidebar')?.classList.add('hidden');
-            document.getElementById('sidebar')?.classList.remove('flex');
-            document.getElementById('sidebar-overlay')?.classList.add('hidden');
-            document.getElementById('student-portal-screen').classList.remove('hidden');
-
-            const selWrap = document.getElementById('sp-select-wrapper');
-            const selEl = document.getElementById('sp-student-select');
-            if (showSelector) {
-                selWrap.classList.remove('hidden');
-                selEl.innerHTML = db.siswa.map(s => `<option value="${s.id}">${s.nama} — Kelas ${s.kelas} (${s.nis})</option>`).join('');
-                if (currentStudent) selEl.value = currentStudent.id;
-            } else {
-                selWrap.classList.add('hidden');
-            }
-
-            const tglEl = document.getElementById('sp-kaih-tanggal');
-            if (!tglEl.value) tglEl.value = new Date().toISOString().split('T')[0];
-
-            updateStudentPortalHeader();
-            switchStudentTab('kaih');
-        }
-
-        function onSelectPortalStudent() {
-            const id = document.getElementById('sp-student-select').value;
-            currentStudent = db.siswa.find(s => s.id === id) || null;
-            updateStudentPortalHeader();
-            loadStudentKaihForm();
-            renderStudentCurhatHistory();
-        }
-
-        function updateStudentPortalHeader() {
-            const info = document.getElementById('sp-student-info');
-            if (currentStudent) {
-                info.textContent = `${currentStudent.nama} • Kelas ${currentStudent.kelas} (NIS: ${currentStudent.nis})`;
-            } else {
-                info.textContent = 'Belum ada data siswa';
-            }
-        }
-
-        function logoutStudentPortal() {
-            currentStudent = null;
-            document.getElementById('student-portal-screen').classList.add('hidden');
-            document.getElementById('login-screen').classList.remove('hidden');
-            document.getElementById('student-login-form').reset();
-            if (window.location.search.includes('mode=siswa')) {
-                window.history.replaceState({}, document.title, window.location.pathname);
-            }
-        }
-
-        function switchStudentTab(tab) {
-            const isKaih = tab === 'kaih';
-            document.getElementById('sp-panel-kaih').classList.toggle('hidden', !isKaih);
-            document.getElementById('sp-panel-curhat').classList.toggle('hidden', isKaih);
-            document.getElementById('sp-tab-kaih').className = isKaih
-                ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 text-white shadow-sm transition flex items-center justify-center gap-2'
-                : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-50 transition flex items-center justify-center gap-2';
-            document.getElementById('sp-tab-curhat').className = !isKaih
-                ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 text-white shadow-sm transition flex items-center justify-center gap-2'
-                : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-50 transition flex items-center justify-center gap-2';
-
-            if (isKaih) loadStudentKaihForm();
-            else renderStudentCurhatHistory();
-        }
-
-        function loadStudentKaihForm() {
-            if (!currentStudent) return;
-            const tgl = document.getElementById('sp-kaih-tanggal').value || new Date().toISOString().split('T')[0];
-            const entry = getKaihEntry(tgl, currentStudent.id);
-            document.getElementById('sp-kaih-checklist').innerHTML = KAIH_LABELS.map(item => `
-                <label class="flex items-center gap-3 p-3 rounded-xl border ${entry[item.key] ? 'border-emerald-300 bg-emerald-50/60' : 'border-slate-200 bg-slate-50/40'} cursor-pointer transition hover:border-teal-400">
-                    <input type="checkbox" id="sp-chk-${item.key}" ${entry[item.key] ? 'checked' : ''} class="w-4 h-4 accent-emerald-600 rounded">
-                    <i class="fa-solid ${item.icon} text-teal-600 w-4 text-center"></i>
-                    <span class="text-xs sm:text-sm font-semibold text-slate-700">${item.label}</span>
-                </label>
-            `).join('');
-            document.getElementById('sp-kaih-catatan').value = entry.catatan || '';
-        }
-
-        function submitStudentKaih() {
-            if (!currentStudent) return showToast('Pilih identitas siswa terlebih dahulu.', 'error');
-            const tgl = document.getElementById('sp-kaih-tanggal').value || new Date().toISOString().split('T')[0];
-            if (!db.kaih) db.kaih = {};
-            if (!db.kaih[tgl]) db.kaih[tgl] = {};
-            const entry = { catatan: document.getElementById('sp-kaih-catatan').value.trim() };
-            KAIH_LABELS.forEach(item => {
-                const chk = document.getElementById(`sp-chk-${item.key}`);
-                entry[item.key] = chk ? chk.checked : false;
-            });
-            db.kaih[tgl][currentStudent.id] = entry;
-            saveDB();
-            loadStudentKaihForm();
-            showToast('Jurnal KAIH berhasil disimpan & terhubung ke Guru BK.');
-        }
-
-        function submitStudentCurhat(e) {
-            e.preventDefault();
-            if (!currentStudent) return showToast('Pilih identitas siswa terlebih dahulu.', 'error');
-            const topik = document.getElementById('sp-curhat-topik').value.trim();
-            const pesan = document.getElementById('sp-curhat-pesan').value.trim();
-            db.curhat.unshift({
-                id: 'c' + Date.now(),
-                siswaId: currentStudent.id,
-                topik,
-                pesan,
-                tanggal: new Date().toISOString().split('T')[0],
-                read: false
-            });
-            saveDB();
-            document.getElementById('sp-curhat-topik').value = '';
-            document.getElementById('sp-curhat-pesan').value = '';
-            renderStudentCurhatHistory();
-            showToast('Curhat berhasil dikirim ke Guru BK.');
-        }
-
-        function renderStudentCurhatHistory() {
-            const container = document.getElementById('sp-curhat-history');
-            if (!currentStudent) {
-                container.innerHTML = '';
-                return;
-            }
-            const mine = db.curhat.filter(c => c.siswaId === currentStudent.id);
-            container.innerHTML = mine.length
-                ? mine.map(c => `
-                    <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="font-bold text-xs text-slate-800">${c.topik}</span>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${c.balasan ? 'bg-emerald-100 text-emerald-700' : c.read ? 'bg-teal-100 text-teal-700' : 'bg-amber-100 text-amber-700'}">${c.balasan ? 'Sudah Dibalas BK' : c.read ? 'Sudah Dibaca BK' : 'Terkirim'}</span>
-                        </div>
-                        <p class="text-xs text-slate-600 mt-1.5">${c.pesan}</p>
-                        <div class="text-[10px] text-slate-400 mt-1.5">${c.tanggal}</div>
-                        ${c.balasan ? `
-                            <div class="mt-2.5 p-3 rounded-xl bg-white border border-teal-200">
-                                <div class="text-[10px] font-bold text-teal-700 flex items-center justify-between gap-2">
-                                    <span><i class="fa-solid fa-reply mr-1"></i> Balasan ${c.balasanOleh || 'Guru BK'}</span>
-                                    <span class="font-normal text-slate-400">${c.balasanTanggal || ''}</span>
-                                </div>
-                                <p class="text-xs text-slate-700 mt-1">${c.balasan}</p>
-                            </div>
-                        ` : ''}
-                    </div>
-                `).join('')
-                : '<p class="text-xs text-slate-400 text-center py-4">Belum ada riwayat curhat.</p>';
-        }
-
-        function fillDemo(u, p) {
-            document.getElementById('login-username').value = u;
-            document.getElementById('login-password').value = p;
-        }
-
-        function handleLogin(e) {
-            e.preventDefault();
-            const u = document.getElementById('login-username').value.trim();
-            const p = document.getElementById('login-password').value;
-            const errBox = document.getElementById('login-error');
-            const errText = document.getElementById('login-error-text');
-
-            const found = users.find(x => x.username === u && x.password === p);
-            if (!found) {
-                errText.textContent = 'Username atau password salah.';
-                errBox.classList.remove('hidden');
-                return;
-            }
-            if (found.active === false) {
-                errText.textContent = 'Akun Anda sedang dinonaktifkan oleh Koordinator BK.';
-                errBox.classList.remove('hidden');
-                return;
-            }
-
-            errBox.classList.add('hidden');
-            currentUser = found;
-            localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
-            initApp();
-        }
-
-        function handleLogout() {
-            currentUser = null;
-            localStorage.removeItem(SESSION_KEY);
-            document.getElementById('app-wrapper').classList.add('hidden');
-            document.getElementById('sidebar')?.classList.add('hidden');
-            document.getElementById('sidebar')?.classList.remove('flex');
-            document.getElementById('sidebar-overlay')?.classList.add('hidden');
-            document.getElementById('login-screen').classList.remove('hidden');
-            document.getElementById('login-form').reset();
-        }
-        async function initApp() {
-            await syncFromSupabase();
-            const params = new URLSearchParams(window.location.search);
-            const loginScreen = document.getElementById('login-screen');
-            const appWrapper = document.getElementById('app-wrapper');
-            const studentPortal = document.getElementById('student-portal-screen');
+        function toggleSidebar(open) {
             const sidebar = document.getElementById('sidebar');
-            const sidebarOverlay = document.getElementById('sidebar-overlay');
-
-            if (params.get('mode') === 'siswa') {
-                openStudentPortal(db.siswa[0] || null, true);
-                return;
-            }
-
-            if (!currentUser) {
-                loginScreen?.classList.remove('hidden');
-                appWrapper?.classList.add('hidden');
-                studentPortal?.classList.add('hidden');
-                sidebar?.classList.add('hidden');
-                sidebar?.classList.remove('flex');
-                sidebarOverlay?.classList.add('hidden');
-                return;
-            }
-            loginScreen?.classList.add('hidden');
-            studentPortal?.classList.add('hidden');
-            appWrapper?.classList.remove('hidden');
-            sidebar?.classList.remove('hidden');
-            sidebar?.classList.add('flex');
-
-            // Update User UI
-            const initials = currentUser.nama.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
-            const avatarEl = document.getElementById('sidebar-user-avatar');
-            if (avatarEl) avatarEl.textContent = initials;
-            const nameEl = document.getElementById('sidebar-user-name');
-            if (nameEl) nameEl.textContent = currentUser.nama;
-            const roleEl = document.getElementById('sidebar-user-role');
-            if (roleEl) roleEl.textContent = `${currentUser.role} • ${currentUser.rombel}`;
-            const topRombel = document.getElementById('topbar-rombel-text');
-            if (topRombel) topRombel.textContent = `Rombel: ${currentUser.rombel}`;
-            const dashName = document.getElementById('dash-welcome-name');
-            if (dashName) dashName.textContent = currentUser.nama;
-            const dashInfo = document.getElementById('dash-welcome-info');
-            if (dashInfo) dashInfo.textContent = `${currentUser.role} — Rombel Binaan: ${currentUser.rombel}`;
-
-            // Admin menu visibility
-            const adminSec = document.getElementById('admin-menu-section');
-            if (adminSec) {
-                if (isAdmin()) adminSec.classList.remove('hidden');
-                else adminSec.classList.add('hidden');
-            }
-
-            // Set default date inputs
-            const today = new Date().toISOString().split('T')[0];
-            const absTgl = document.getElementById('absensi-tanggal');
-            if (absTgl && !absTgl.value) absTgl.value = today;
-            const kaihTgl = document.getElementById('kaih-tanggal');
-            if (kaihTgl && !kaihTgl.value) kaihTgl.value = today;
-
-            updateKelasDropdowns();
-            updateCurhatBadge();
-            switchTab('dashboard');
-        }
-
-        // ==================== NAVIGATION ====================
-        function toggleSidebar(show) {
-            const sb = document.getElementById('sidebar');
-            const ov = document.getElementById('sidebar-overlay');
-            if (show) {
-                sb.classList.remove('-translate-x-full');
-                ov.classList.remove('hidden');
+            const overlay = document.getElementById('sidebar-overlay');
+            if (!sidebar || !overlay) return;
+            if (open) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
             } else {
-                sb.classList.add('-translate-x-full');
-                ov.classList.add('hidden');
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
             }
         }
 
-        const tabTitles = {
-            dashboard: ['Dashboard', 'Ringkasan layanan Bimbingan & Konseling'],
-            kalender: ['Kalender BK', 'Jadwal konseling, klasikal, home visit & akademik'],
-            siswa: ['Data Siswa', 'Daftar siswa sesuai rombel binaan'],
-            absensi: ['Absensi Harian', 'Pencatatan kehadiran siswa per rombel'],
-            perilaku: ['Perilaku & Poin', 'Rekap poin prestasi dan pelanggaran'],
-            curhat: ['Curhat Online', 'Layanan konseling pesan pribadi siswa'],
-            pemetaan: ['Pemetaan Masalah', 'Identifikasi bidang, urgensi & tindak lanjut masalah siswa'],
-            prota: ['Program Tahunan (Prota)', 'Perencanaan layanan BK satu tahun ajaran'],
-            prosem: ['Program Semester (Prosem)', 'Rencana pelaksanaan layanan BK per semester'],
-            kaih: ['Jurnal KAIH', 'Pemantauan Kebiasaan Anak Indonesia Hebat'],
-            users: ['Kontrol User BK', 'Manajemen akun dan rombel Guru BK'],
-            'student-users': ['Kontrol User Siswa', 'Manajemen akun siswa untuk Portal Curhat & Jurnal KAIH']
-        };
+        function getFilteredSiswaByRole() {
+            const list = Array.isArray(db.siswa) ? db.siswa : [];
+            if (!currentUser || currentUser.role === 'Koordinator BK' || currentUser.rombel === 'Semua Kelas') return list;
+            const allowed = currentUser.rombel.split(',').map(r => r.trim().toUpperCase());
+            return list.filter(s => allowed.includes((s.kelas || '').toUpperCase()));
+        }
+
+        function updateCurhatBadge() {
+            const badge = document.getElementById('sidebar-curhat-badge');
+            if (!badge || !Array.isArray(db.curhat)) return;
+            const allowedIds = new Set(getFilteredSiswaByRole().map(s => s.id));
+            const unread = db.curhat.filter(c => allowedIds.has(c.siswaId) && !c.read).length;
+            badge.textContent = unread;
+            badge.classList.toggle('hidden', unread === 0);
+        }
+
+        function renderDashboard() {
+            const siswaList = getFilteredSiswaByRole();
+            const allowedIds = new Set(siswaList.map(s => s.id));
+            const perilakuList = (db.perilaku || []).filter(p => allowedIds.has(p.siswaId));
+            const curhatList = (db.curhat || []).filter(c => allowedIds.has(c.siswaId) && !c.read);
+
+            const totalPrestasi = perilakuList.filter(p => p.poin > 0).reduce((a, b) => a + Number(b.poin || 0), 0);
+            const totalPelanggaran = perilakuList.filter(p => p.poin < 0).reduce((a, b) => a + Math.abs(Number(b.poin || 0)), 0);
+
+            document.getElementById('stat-total-siswa').textContent = siswaList.length;
+            document.getElementById('stat-total-prestasi').textContent = totalPrestasi;
+            document.getElementById('stat-total-pelanggaran').textContent = totalPelanggaran;
+            document.getElementById('stat-total-curhat').textContent = curhatList.length;
+            document.getElementById('stat-rombel-label').textContent = `Rombel: ${currentUser ? currentUser.rombel : 'Semua Kelas'}`;
+            document.getElementById('dash-welcome-name').textContent = currentUser ? currentUser.nama : 'Guru BK';
+            document.getElementById('dash-welcome-info').textContent = `Rombel Binaan: ${currentUser ? currentUser.rombel : 'Semua Kelas'}`;
+
+            const recentEl = document.getElementById('dash-recent-perilaku');
+            if (recentEl) {
+                recentEl.innerHTML = perilakuList.slice(0, 4).map(p => {
+                    const s = db.siswa.find(x => x.id === p.siswaId);
+                    const isPos = p.poin >= 0;
+                    return `<div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-slate-800 truncate">${s ? s.nama : 'Siswa'}</div>
+                            <div class="text-[11px] text-slate-500 truncate">${p.keterangan}</div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${isPos ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${isPos ? '+' : ''}${p.poin}</span>
+                    </div>`;
+                }).join('') || `<div class="text-xs text-slate-400 text-center py-4">Belum ada catatan perilaku.</div>`;
+            }
+
+            const agendaEl = document.getElementById('dash-upcoming-agenda');
+            if (agendaEl) {
+                agendaEl.innerHTML = (db.agenda || []).slice(0, 4).map(a => `
+                    <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <div class="px-2.5 py-1 rounded-lg bg-teal-100 text-teal-700 text-[10px] font-bold shrink-0">${a.tanggal}</div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-slate-800 truncate">${a.judul}</div>
+                            <div class="text-[11px] text-slate-500 truncate">${a.ket || ''}</div>
+                        </div>
+                    </div>`).join('') || `<div class="text-xs text-slate-400 text-center py-4">Belum ada agenda BK.</div>`;
+            }
+        }
 
         function switchTab(tab) {
-            if ((tab === 'users' || tab === 'student-users') && !isAdmin()) return;
-            document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
-            const active = document.getElementById(`tab-${tab}`);
-            if (active) active.classList.remove('hidden');
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tab);
+            if (target) target.classList.remove('hidden');
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 const isActive = btn.dataset.tab === tab;
-                btn.className = isActive
-                    ? 'nav-btn w-full flex items-center ' + (btn.dataset.tab === 'curhat' ? 'justify-between gap-2' : 'gap-3') + ' px-3 py-2 rounded-xl text-sm font-semibold text-left transition bg-teal-600/20 text-teal-300 border-l-4 border-teal-400 shadow-sm'
-                    : 'nav-btn w-full flex items-center ' + (btn.dataset.tab === 'curhat' ? 'justify-between gap-2' : 'gap-3') + ' px-3 py-2 rounded-xl text-sm font-medium text-left transition text-slate-300 hover:bg-slate-800 hover:text-white border-l-4 border-transparent';
+                btn.className = `nav-btn w-full flex items-center ${btn.dataset.tab === 'curhat' ? 'justify-between' : ''} gap-3 px-3 py-2 rounded-xl text-sm font-medium text-left transition ${isActive ? 'bg-teal-600 text-white shadow-sm' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`;
             });
 
-            const meta = tabTitles[tab] || ['SiBK Sekolah', ''];
-            document.getElementById('topbar-title').textContent = meta[0];
-            document.getElementById('topbar-subtitle').textContent = meta[1];
-            toggleSidebar(false);
+            const titles = {
+                dashboard: ['Dashboard', 'Ringkasan layanan Bimbingan & Konseling'],
+                kalender: ['Kalender BK', 'Jadwal & agenda kegiatan BK'],
+                siswa: ['Data Siswa', 'Kelola master data siswa binaan'],
+                absensi: ['Absensi', 'Rekap kehadiran harian siswa'],
+                perilaku: ['Perilaku & Poin', 'Catatan prestasi dan pelanggaran siswa'],
+                curhat: ['Curhat Online', 'Kotak masuk konseling pribadi siswa'],
+                pemetaan: ['Pemetaan Masalah', 'Identifikasi & tindak lanjut kasus siswa'],
+                prota: ['Prota', 'Program Tahunan Bimbingan & Konseling'],
+                prosem: ['Prosem', 'Program Semester Bimbingan & Konseling'],
+                kaih: ['Jurnal KAIH', '7 Kebiasaan Anak Indonesia Hebat'],
+                users: ['Kontrol User BK', 'Manajemen akun Admin & Guru BK'],
+                'student-users': ['Kontrol User Siswa', 'Manajemen akun login siswa']
+            };
+            const [t, sub] = titles[tab] || ['SiBK Sekolah', ''];
+            document.getElementById('topbar-title').textContent = t;
+            document.getElementById('topbar-subtitle').textContent = sub;
 
             if (tab === 'dashboard') renderDashboard();
             if (tab === 'kalender') renderKalender();
@@ -1924,103 +1515,104 @@
             if (tab === 'prota') renderProta();
             if (tab === 'prosem') renderProsem();
             if (tab === 'kaih') renderKaih();
-            if (tab === 'users') renderUsers();
-            if (tab === 'student-users') renderUsers();
+            if (tab === 'users' || tab === 'student-users') renderUsers();
+
+            if (window.innerWidth < 1024) toggleSidebar(false);
         }
 
-        function updateCurhatBadge() {
-            const badge = document.getElementById('sidebar-curhat-badge');
-            if (!badge) return;
-            const allowedIds = new Set(getFilteredSiswaByRole().map(s => s.id));
-            const unread = db.curhat.filter(c => allowedIds.has(c.siswaId) && !c.read).length;
-            badge.textContent = unread;
-            badge.classList.toggle('hidden', unread === 0);
+        function showAppForUser(user) {
+            currentUser = user;
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('student-portal-screen').classList.add('hidden');
+            document.getElementById('app-wrapper').classList.remove('hidden');
+            document.getElementById('sidebar').classList.remove('hidden');
+            document.getElementById('sidebar').classList.add('flex');
+
+            document.getElementById('sidebar-user-name').textContent = user.nama;
+            document.getElementById('sidebar-user-role').textContent = `Rombel: ${user.rombel}`;
+            document.getElementById('sidebar-user-avatar').textContent = (user.nama || 'BK').slice(0, 2).toUpperCase();
+            document.getElementById('topbar-rombel-text').textContent = `Rombel: ${user.rombel}`;
+
+            const adminMenu = document.getElementById('admin-menu-section');
+            if (adminMenu) adminMenu.classList.toggle('hidden', user.role !== 'Koordinator BK');
+
+            updateCurhatBadge();
+            switchTab('dashboard');
         }
 
-        // ==================== DASHBOARD ====================
-        function renderDashboard() {
-            if (!currentUser) return;
-            const siswaList = getFilteredSiswaByRole();
-            const allowedIds = new Set(siswaList.map(s => s.id));
-            const totalPrestasi = siswaList.reduce((a, b) => a + (b.poinPrestasi || 0), 0);
-            const totalPelanggaran = siswaList.reduce((a, b) => a + (b.poinPelanggaran || 0), 0);
-            const unreadCurhat = db.curhat.filter(c => allowedIds.has(c.siswaId) && !c.read).length;
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            const errBox = document.getElementById('login-error');
+            const errText = document.getElementById('login-error-text');
 
-            document.getElementById('stat-total-siswa').textContent = siswaList.length;
-            document.getElementById('stat-rombel-label').textContent = `Rombel: ${currentUser?.rombel || '-'}`;
-            document.getElementById('stat-total-prestasi').textContent = totalPrestasi;
-            document.getElementById('stat-total-pelanggaran').textContent = totalPelanggaran;
-            document.getElementById('stat-total-curhat').textContent = unreadCurhat;
-
-            const recent = db.perilaku.filter(p => allowedIds.has(p.siswaId)).slice(0, 4);
-            document.getElementById('dash-recent-perilaku').innerHTML = recent.length
-                ? recent.map(p => {
-                    const s = db.siswa.find(x => x.id === p.siswaId);
-                    const isPos = p.jenis === 'Prestasi';
-                    return `<div class="flex items-center justify-between p-3 rounded-xl bg-slate-50">
-                        <div>
-                            <div class="font-semibold text-slate-800 text-xs">${s ? s.nama : '-'} <span class="text-slate-400">(${s ? s.kelas : '-'})</span></div>
-                            <div class="text-[11px] text-slate-500">${p.ket}</div>
-                        </div>
-                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isPos ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${isPos ? '+' : '-'}${p.poin}</span>
-                    </div>`;
-                }).join('')
-                : '<p class="text-xs text-slate-400 text-center py-4">Belum ada catatan perilaku.</p>';
-
-            const upcoming = [...db.agenda].sort((a, b) => a.tanggal.localeCompare(b.tanggal)).slice(0, 4);
-            document.getElementById('dash-upcoming-agenda').innerHTML = upcoming.length
-                ? upcoming.map(a => `<div class="flex items-center justify-between p-3 rounded-xl bg-slate-50">
-                    <div>
-                        <div class="font-semibold text-slate-800 text-xs">${a.judul}</div>
-                        <div class="text-[11px] text-slate-500">${a.tanggal}</div>
-                    </div>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${getAgendaBadge(a.kategori)}">${a.kategori}</span>
-                </div>`).join('')
-                : '<p class="text-xs text-slate-400 text-center py-4">Belum ada agenda.</p>';
+            const user = users.find(u => u.role !== 'Siswa' && u.username === username && u.password === password);
+            if (!user) {
+                errText.textContent = 'Username atau password salah.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            if (user.active === false) {
+                errText.textContent = 'Akun ini sedang dinonaktifkan oleh Admin.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            errBox.classList.add('hidden');
+            showAppForUser(user);
+            showToast(`Selamat datang, ${user.nama}!`);
         }
 
-        // ==================== KALENDER ====================
-        function getAgendaBadge(kat) {
-            if (kat === 'Konseling') return 'bg-teal-100 text-teal-800 border border-teal-200';
-            if (kat === 'Klasikal') return 'bg-blue-100 text-blue-800 border border-blue-200';
-            if (kat === 'Home Visit') return 'bg-amber-100 text-amber-800 border border-amber-200';
-            return 'bg-rose-100 text-rose-800 border border-rose-200';
+        function handleStudentLogin(e) {
+            e.preventDefault();
+            const nis = document.getElementById('login-nis').value.trim();
+            const password = document.getElementById('login-student-password').value;
+            const errBox = document.getElementById('login-error');
+            const errText = document.getElementById('login-error-text');
+
+            const user = users.find(u => u.role === 'Siswa' && (u.username === nis || u.nip === nis) && u.password === password);
+            if (!user) {
+                errText.textContent = 'NIS atau password siswa salah.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            if (user.active === false) {
+                errText.textContent = 'Akun siswa ini sedang dinonaktifkan.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            errBox.classList.add('hidden');
+            currentUser = user;
+            sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-wrapper').classList.add('hidden');
+            document.getElementById('student-portal-screen').classList.remove('hidden');
+            document.getElementById('sp-student-info').textContent = `${user.nama} • NIS: ${user.username} • Kelas ${user.rombel}`;
+            initStudentPortalForUser(user);
+            showToast(`Selamat datang, ${user.nama}!`);
         }
-        function getAgendaDot(kat) {
-            if (kat === 'Konseling') return 'bg-teal-500';
-            if (kat === 'Klasikal') return 'bg-blue-500';
-            if (kat === 'Home Visit') return 'bg-amber-500';
-            return 'bg-rose-500';
-        }
+
+        // ==================== KALENDER BK ====================
         function changeMonth(delta) {
-            calMonth += delta;
-            if (calMonth < 0) { calMonth = 11; calYear--; }
-            if (calMonth > 11) { calMonth = 0; calYear++; }
+            currentMonth += delta;
+            if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+            if (currentMonth > 11) { currentMonth = 0; currentYear++; }
             renderKalender();
         }
         function renderKalender() {
             const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-            document.getElementById('kalender-month-title').textContent = `${months[calMonth]} ${calYear}`;
-            const firstDay = new Date(calYear, calMonth, 1).getDay();
-            const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-            const todayStr = new Date().toISOString().split('T')[0];
-
+            document.getElementById('kalender-month-title').textContent = `${months[currentMonth]} ${currentYear}`;
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
             let html = '';
-            for (let i = 0; i < firstDay; i++) {
-                html += `<div class="min-h-[82px] rounded-xl bg-slate-50/60 border border-slate-100"></div>`;
-            }
+            for (let i = 0; i < firstDay; i++) html += `<div class="h-16 sm:h-20 rounded-xl bg-slate-50/50"></div>`;
             for (let d = 1; d <= daysInMonth; d++) {
-                const dateStr = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                const isToday = dateStr === todayStr;
-                const items = db.agenda.filter(a => a.tanggal === dateStr);
-                html += `<div class="min-h-[82px] p-1.5 rounded-xl border ${isToday ? 'border-teal-500 bg-teal-50/40' : 'border-slate-200 bg-white'} flex flex-col gap-1">
-                    <div class="text-right">
-                        <span class="inline-flex items-center justify-center w-6 h-6 text-xs font-bold ${isToday ? 'rounded-full bg-teal-600 text-white' : 'text-slate-700'}">${d}</span>
-                    </div>
-                    ${items.map(a => `<div title="${a.kategori}: ${a.judul}" class="px-1.5 py-0.5 rounded text-[10px] font-medium truncate flex items-center gap-1 ${getAgendaBadge(a.kategori)}">
-                        <span class="w-1.5 h-1.5 rounded-full shrink-0 ${getAgendaDot(a.kategori)}"></span>
-                        <span class="truncate">${a.judul}</span>
-                    </div>`).join('')}
+                const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+                const agendas = (db.agenda || []).filter(a => a.tanggal === dateStr);
+                html += `<div class="h-16 sm:h-20 p-1.5 rounded-xl border border-slate-100 bg-white flex flex-col">
+                    <span class="text-[11px] font-bold text-slate-700">${d}</span>
+                    <div class="mt-1 space-y-0.5 overflow-y-auto">${agendas.map(a => `<div class="text-[9px] leading-tight px-1 py-0.5 rounded bg-teal-100 text-teal-800 truncate" title="${a.judul}">${a.judul}</div>`).join('')}</div>
                 </div>`;
             }
             document.getElementById('kalender-grid').innerHTML = html;
@@ -2028,67 +1620,62 @@
         function openAgendaModal() {
             document.getElementById('agenda-tanggal').value = new Date().toISOString().split('T')[0];
             document.getElementById('agenda-judul').value = '';
+            document.getElementById('agenda-ket').value = '';
             openModal('modal-agenda');
         }
         function saveAgenda(e) {
             e.preventDefault();
+            if (!Array.isArray(db.agenda)) db.agenda = [];
             db.agenda.push({
                 id: 'a' + Date.now(),
                 tanggal: document.getElementById('agenda-tanggal').value,
-                kategori: document.getElementById('agenda-kategori').value,
-                judul: document.getElementById('agenda-judul').value.trim()
+                judul: document.getElementById('agenda-judul').value.trim(),
+                ket: document.getElementById('agenda-ket').value.trim()
             });
             saveDB();
             closeModal('modal-agenda');
             renderKalender();
             renderDashboard();
-            showToast('Agenda BK berhasil ditambahkan.');
+            showToast('Agenda BK ditambahkan.');
         }
 
         // ==================== DATA SISWA ====================
         function renderSiswa() {
             const q = (document.getElementById('search-siswa').value || '').toLowerCase();
             const fKelas = document.getElementById('filter-kelas-siswa').value;
-            const list = getFilteredSiswaByRole().filter(s => {
-                const matchQ = s.nama.toLowerCase().includes(q) || s.nis.includes(q);
-                const matchK = !fKelas || s.kelas === fKelas;
-                return matchQ && matchK;
-            });
-            document.getElementById('siswa-table-body').innerHTML = list.length
-                ? list.map(s => `<tr class="hover:bg-slate-50">
-                    <td class="px-4 py-3 font-mono text-xs text-slate-500">${s.nis}</td>
+            const list = getFilteredSiswaByRole().filter(s =>
+                (!fKelas || s.kelas === fKelas) &&
+                (s.nama.toLowerCase().includes(q) || (s.nis || '').toLowerCase().includes(q))
+            );
+            document.getElementById('siswa-table-body').innerHTML = list.length ? list.map(s => `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-3 font-mono text-xs text-slate-600">${s.nis}</td>
                     <td class="px-4 py-3 font-semibold text-slate-800">${s.nama}</td>
-                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">${s.kelas}</span></td>
-                    <td class="px-4 py-3 text-slate-600">${s.jk}</td>
-                    <td class="px-4 py-3 text-xs text-slate-500">${s.hp || '-'}<div class="text-[11px] text-slate-400">${s.ortu || ''}</div></td>
-                    <td class="px-4 py-3 text-center text-xs font-bold">
-                        <span class="text-emerald-600">+${s.poinPrestasi || 0}</span> / <span class="text-rose-600">-${s.poinPelanggaran || 0}</span>
-                    </td>
-                    <td class="px-4 py-3 text-right space-x-1">
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">${s.kelas}</span></td>
+                    <td class="px-4 py-3 text-xs">${s.jk || '-'}</td>
+                    <td class="px-4 py-3 text-xs text-slate-600">${s.kontak || '-'}</td>
+                    <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${(s.poin || 0) >= 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${(s.poin || 0) >= 0 ? '+' : ''}${s.poin || 0}</span></td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
                         <button onclick="openSiswaModal('${s.id}')" class="p-1.5 rounded-lg text-blue-600 hover:bg-blue-50"><i class="fa-solid fa-pen"></i></button>
                         <button onclick="deleteSiswa('${s.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-trash"></i></button>
                     </td>
-                </tr>`).join('')
-                : `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400 text-xs">Tidak ada data siswa.</td></tr>`;
+                </tr>`).join('') : `<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400 text-xs">Tidak ada data siswa.</td></tr>`;
         }
         function openSiswaModal(id = null) {
-            updateKelasDropdowns();
-            document.getElementById('modal-siswa-title').textContent = id ? 'Edit Siswa' : 'Tambah Siswa';
+            document.getElementById('modal-siswa-title').textContent = id ? 'Edit Data Siswa' : 'Tambah Siswa';
             if (id) {
                 const s = db.siswa.find(x => x.id === id);
-                document.getElementById('siswa-id').value = s.id;
-                document.getElementById('siswa-nis').value = s.nis;
-                document.getElementById('siswa-nama').value = s.nama;
-                document.getElementById('siswa-kelas').value = s.kelas;
-                document.getElementById('siswa-jk').value = s.jk;
-                document.getElementById('siswa-hp').value = s.hp || '';
-                document.getElementById('siswa-ortu').value = s.ortu || '';
+                if (s) {
+                    document.getElementById('siswa-id').value = s.id;
+                    document.getElementById('siswa-nis').value = s.nis;
+                    document.getElementById('siswa-nama').value = s.nama;
+                    document.getElementById('siswa-kelas').value = s.kelas;
+                    document.getElementById('siswa-jk').value = s.jk || 'L';
+                    document.getElementById('siswa-kontak').value = s.kontak || '';
+                }
             } else {
-                document.getElementById('siswa-id').value = '';
-                document.getElementById('siswa-nis').value = '';
-                document.getElementById('siswa-nama').value = '';
-                document.getElementById('siswa-hp').value = '';
-                document.getElementById('siswa-ortu').value = '';
+                ['siswa-id','siswa-nis','siswa-nama','siswa-kelas','siswa-kontak'].forEach(i => document.getElementById(i).value = '');
+                document.getElementById('siswa-jk').value = 'L';
             }
             openModal('modal-siswa');
         }
@@ -2098,211 +1685,333 @@
             const payload = {
                 nis: document.getElementById('siswa-nis').value.trim(),
                 nama: document.getElementById('siswa-nama').value.trim(),
-                kelas: document.getElementById('siswa-kelas').value,
+                kelas: document.getElementById('siswa-kelas').value.trim(),
                 jk: document.getElementById('siswa-jk').value,
-                hp: document.getElementById('siswa-hp').value.trim(),
-                ortu: document.getElementById('siswa-ortu').value.trim()
+                kontak: document.getElementById('siswa-kontak').value.trim()
             };
             if (id) {
                 const idx = db.siswa.findIndex(x => x.id === id);
                 db.siswa[idx] = { ...db.siswa[idx], ...payload };
                 showToast('Data siswa diperbarui.');
             } else {
-                db.siswa.push({ id: 's' + Date.now(), ...payload, poinPrestasi: 0, poinPelanggaran: 0 });
-                showToast('Siswa baru ditambahkan.');
+                db.siswa.push({ id: 's' + Date.now(), ...payload, poin: 0 });
+                showToast('Siswa baru ditambahkan & akun login dibuat (password: 123).');
             }
             saveDB();
+            syncStudentUsers(false);
             closeModal('modal-siswa');
             renderSiswa();
+            renderDashboard();
         }
         function deleteSiswa(id) {
             db.siswa = db.siswa.filter(x => x.id !== id);
             saveDB();
             renderSiswa();
+            renderDashboard();
             showToast('Data siswa dihapus.');
         }
 
         // ==================== ABSENSI ====================
-        function getAbsEntry(saved, sid) {
-            const raw = saved[sid];
-            if (!raw) return { status: 'H', ket: '' };
-            if (typeof raw === 'string') return { status: raw, ket: '' };
-            return { status: raw.status || 'H', ket: raw.ket || '' };
-        }
         function renderAbsensi() {
-            const tgl = document.getElementById('absensi-tanggal').value;
+            const tglEl = document.getElementById('absensi-tanggal');
+            if (!tglEl.value) tglEl.value = new Date().toISOString().split('T')[0];
+            const tgl = tglEl.value;
             const fKelas = document.getElementById('absensi-kelas').value;
-            const saved = db.absensi[tgl] || {};
+            if (!db.absensi) db.absensi = {};
+            if (!db.absensi[tgl]) db.absensi[tgl] = {};
             const list = getFilteredSiswaByRole().filter(s => !fKelas || s.kelas === fKelas);
-
-            const counts = { H: 0, I: 0, S: 0, A: 0 };
-            const rowsHtml = list.map(s => {
-                const entry = getAbsEntry(saved, s.id);
-                const st = entry.status;
-                if (counts[st] !== undefined) counts[st]++;
-                return `<tr class="hover:bg-slate-50/70 transition">
+            let h = 0, i = 0, sCount = 0, a = 0;
+            const rows = list.map(s => {
+                const rec = db.absensi[tgl][s.id] || { status: 'H', ket: '' };
+                if (rec.status === 'H') h++;
+                else if (rec.status === 'I') i++;
+                else if (rec.status === 'S') sCount++;
+                else if (rec.status === 'A') a++;
+                return `<tr class="hover:bg-slate-50">
                     <td class="px-4 py-3 font-mono text-xs text-slate-500">${s.nis}</td>
                     <td class="px-4 py-3 font-semibold text-slate-800">${s.nama}</td>
-                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">${s.kelas}</span></td>
+                    <td class="px-4 py-3 text-xs">${s.kelas}</td>
                     <td class="px-4 py-3 text-center">
-                        <div class="inline-flex rounded-xl border border-slate-200 overflow-hidden text-xs font-semibold shadow-sm">
-                            ${[
-                                { k: 'H', label: 'Hadir', cls: 'bg-emerald-600 text-white' },
-                                { k: 'I', label: 'Izin', cls: 'bg-amber-500 text-white' },
-                                { k: 'S', label: 'Sakit', cls: 'bg-blue-600 text-white' },
-                                { k: 'A', label: 'Alpa', cls: 'bg-rose-600 text-white' }
-                            ].map(opt => `
-                                <label title="${opt.label}" class="cursor-pointer px-3 py-1.5 transition ${st === opt.k ? opt.cls : 'bg-white text-slate-600 hover:bg-slate-50'}">
-                                    <input type="radio" name="abs-${s.id}" value="${opt.k}" ${st === opt.k ? 'checked' : ''} class="hidden" onchange="setTempAbs('${tgl}','${s.id}','${opt.k}')">${opt.k}
-                                </label>
-                            `).join('')}
+                        <div class="inline-flex rounded-lg border border-slate-200 overflow-hidden text-xs font-bold">
+                            ${['H','I','S','A'].map(st => `<button type="button" onclick="setAbsensiStatus('${tgl}','${s.id}','${st}')" class="px-2.5 py-1 ${rec.status === st ? 'bg-teal-600 text-white' : 'bg-white text-slate-600 hover:bg-slate-50'}">${st}</button>`).join('')}
                         </div>
                     </td>
-                    <td class="px-4 py-3">
-                        <input type="text" value="${entry.ket.replace(/"/g, '&quot;')}" oninput="setTempAbsKet('${tgl}','${s.id}', this.value)" placeholder="Tambahkan keterangan (opsional)..." class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500">
-                    </td>
+                    <td class="px-4 py-3"><input type="text" value="${(rec.ket || '').replace(/"/g,'&quot;')}" oninput="setAbsensiKet('${tgl}','${s.id}',this.value)" placeholder="Keterangan..." class="w-full px-2.5 py-1 text-xs border border-slate-200 rounded-lg"></td>
                 </tr>`;
             }).join('');
-
-            document.getElementById('abs-stat-h').textContent = counts.H;
-            document.getElementById('abs-stat-i').textContent = counts.I;
-            document.getElementById('abs-stat-s').textContent = counts.S;
-            document.getElementById('abs-stat-a').textContent = counts.A;
-
-            document.getElementById('absensi-table-body').innerHTML = list.length
-                ? rowsHtml
-                : `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-400 text-xs">Tidak ada siswa.</td></tr>`;
+            document.getElementById('abs-stat-h').textContent = h;
+            document.getElementById('abs-stat-i').textContent = i;
+            document.getElementById('abs-stat-s').textContent = sCount;
+            document.getElementById('abs-stat-a').textContent = a;
+            document.getElementById('absensi-table-body').innerHTML = list.length ? rows : `<tr><td colspan="5" class="px-4 py-6 text-center text-slate-400 text-xs">Tidak ada data siswa.</td></tr>`;
         }
-        function setTempAbs(tgl, sid, val) {
+        function setAbsensiStatus(tgl, sid, status) {
             if (!db.absensi[tgl]) db.absensi[tgl] = {};
-            const cur = getAbsEntry(db.absensi[tgl], sid);
-            db.absensi[tgl][sid] = { status: val, ket: cur.ket };
+            db.absensi[tgl][sid] = { ...(db.absensi[tgl][sid] || {}), status };
             renderAbsensi();
         }
-        function setTempAbsKet(tgl, sid, val) {
+        function setAbsensiKet(tgl, sid, ket) {
             if (!db.absensi[tgl]) db.absensi[tgl] = {};
-            const cur = getAbsEntry(db.absensi[tgl], sid);
-            db.absensi[tgl][sid] = { status: cur.status, ket: val };
+            db.absensi[tgl][sid] = { status: 'H', ...(db.absensi[tgl][sid] || {}), ket };
         }
         function markAllHadir() {
             const tgl = document.getElementById('absensi-tanggal').value;
-            const fKelas = document.getElementById('absensi-kelas').value;
             if (!db.absensi[tgl]) db.absensi[tgl] = {};
-            const list = getFilteredSiswaByRole().filter(s => !fKelas || s.kelas === fKelas);
-            list.forEach(s => {
-                const cur = getAbsEntry(db.absensi[tgl], s.id);
-                db.absensi[tgl][s.id] = { status: 'H', ket: cur.ket };
-            });
+            getFilteredSiswaByRole().forEach(s => db.absensi[tgl][s.id] = { ...(db.absensi[tgl][s.id] || {}), status: 'H' });
             renderAbsensi();
-            showToast('Semua siswa pada tampilan ini ditandai Hadir.');
+            showToast('Semua siswa ditandai Hadir.');
         }
         function saveAbsensiAll() {
             saveDB();
-            showToast('Absensi dan keterangan berhasil disimpan.');
+            showToast('Absensi berhasil disimpan.');
         }
 
-        // ==================== PERILAKU ====================
+        // ==================== PERILAKU & POIN ====================
         function renderPerilaku() {
             const allowedIds = new Set(getFilteredSiswaByRole().map(s => s.id));
-            const list = db.perilaku.filter(p => allowedIds.has(p.siswaId));
-            document.getElementById('perilaku-table-body').innerHTML = list.length
-                ? list.map(p => {
-                    const s = db.siswa.find(x => x.id === p.siswaId);
-                    const isPos = p.jenis === 'Prestasi';
-                    return `<tr class="hover:bg-slate-50">
-                        <td class="px-4 py-3 text-xs text-slate-500">${p.tanggal}</td>
-                        <td class="px-4 py-3 font-semibold text-slate-800">${s ? s.nama : '-'} <span class="text-xs text-slate-400">(${s ? s.kelas : '-'})</span></td>
-                        <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${isPos ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${p.jenis}</span></td>
-                        <td class="px-4 py-3 text-slate-600">${p.ket}</td>
-                        <td class="px-4 py-3 text-center font-bold ${isPos ? 'text-emerald-600' : 'text-rose-600'}">${isPos ? '+' : '-'}${p.poin}</td>
-                        <td class="px-4 py-3 text-right"><button onclick="deletePerilaku('${p.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-trash"></i></button></td>
-                    </tr>`;
-                }).join('')
-                : `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400 text-xs">Belum ada catatan perilaku.</td></tr>`;
+            const list = (db.perilaku || []).filter(p => allowedIds.has(p.siswaId));
+            document.getElementById('perilaku-table-body').innerHTML = list.length ? list.map(p => {
+                const s = db.siswa.find(x => x.id === p.siswaId);
+                const isPos = p.poin >= 0;
+                return `<tr class="hover:bg-slate-50">
+                    <td class="px-4 py-3 text-xs text-slate-500">${p.tanggal}</td>
+                    <td class="px-4 py-3 font-semibold text-slate-800">${s ? s.nama : '-'}</td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${isPos ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${p.jenis}</span></td>
+                    <td class="px-4 py-3 text-xs text-slate-700">${p.keterangan}</td>
+                    <td class="px-4 py-3 text-center font-bold text-xs ${isPos ? 'text-emerald-600' : 'text-rose-600'}">${isPos ? '+' : ''}${p.poin}</td>
+                    <td class="px-4 py-3 text-right"><button onclick="deletePerilaku('${p.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"><i class="fa-solid fa-trash"></i></button></td>
+                </tr>`;
+            }).join('') : `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400 text-xs">Belum ada catatan perilaku.</td></tr>`;
         }
         function openPerilakuModal() {
             document.getElementById('perilaku-tanggal').value = new Date().toISOString().split('T')[0];
             document.getElementById('perilaku-siswa').innerHTML = getFilteredSiswaByRole().map(s => `<option value="${s.id}">${s.nama} (${s.kelas})</option>`).join('');
+            document.getElementById('perilaku-poin').value = '';
             document.getElementById('perilaku-ket').value = '';
             openModal('modal-perilaku');
         }
         function savePerilaku(e) {
             e.preventDefault();
-            const siswaId = document.getElementById('perilaku-siswa').value;
             const jenis = document.getElementById('perilaku-jenis').value;
-            const poin = parseInt(document.getElementById('perilaku-poin').value, 10) || 0;
-            const s = db.siswa.find(x => x.id === siswaId);
-            if (s) {
-                if (jenis === 'Prestasi') s.poinPrestasi = (s.poinPrestasi || 0) + poin;
-                else s.poinPelanggaran = (s.poinPelanggaran || 0) + poin;
-            }
+            const rawPoin = Math.abs(parseInt(document.getElementById('perilaku-poin').value, 10) || 0);
+            const poin = jenis === 'Prestasi' ? rawPoin : -rawPoin;
+            const siswaId = document.getElementById('perilaku-siswa').value;
             db.perilaku.unshift({
                 id: 'p' + Date.now(),
                 tanggal: document.getElementById('perilaku-tanggal').value,
-                siswaId, jenis, poin,
-                ket: document.getElementById('perilaku-ket').value.trim()
+                siswaId,
+                jenis,
+                keterangan: document.getElementById('perilaku-ket').value.trim(),
+                poin
             });
+            const s = db.siswa.find(x => x.id === siswaId);
+            if (s) s.poin = (s.poin || 0) + poin;
             saveDB();
             closeModal('modal-perilaku');
             renderPerilaku();
+            renderDashboard();
             showToast('Catatan perilaku disimpan.');
         }
         function deletePerilaku(id) {
-            const target = db.perilaku.find(x => x.id === id);
-            if (target) {
-                const s = db.siswa.find(x => x.id === target.siswaId);
-                if (s) {
-                    if (target.jenis === 'Prestasi') {
-                        s.poinPrestasi = Math.max(0, (s.poinPrestasi || 0) - target.poin);
-                    } else {
-                        s.poinPelanggaran = Math.max(0, (s.poinPelanggaran || 0) - target.poin);
-                    }
-                }
+            const p = db.perilaku.find(x => x.id === id);
+            if (p) {
+                const s = db.siswa.find(x => x.id === p.siswaId);
+                if (s) s.poin = (s.poin || 0) - p.poin;
             }
             db.perilaku = db.perilaku.filter(x => x.id !== id);
             saveDB();
             renderPerilaku();
-            showToast('Catatan perilaku dihapus & poin diperbarui.');
+            renderDashboard();
+            showToast('Catatan perilaku dihapus.');
         }
 
         // ==================== CURHAT ONLINE ====================
         function renderCurhat() {
             const allowedIds = new Set(getFilteredSiswaByRole().map(s => s.id));
-            const list = db.curhat.filter(c => allowedIds.has(c.siswaId));
-            document.getElementById('curhat-list').innerHTML = list.length
-                ? list.map(c => {
-                    const s = db.siswa.find(x => x.id === c.siswaId);
-                    return `<div class="p-4 rounded-2xl border ${c.read ? 'border-slate-200 bg-white' : 'border-teal-300 bg-teal-50/40'}">
-                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="font-bold text-slate-800 text-sm">${c.topik}</span>
-                                    ${!c.read ? '<span class="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-bold">Baru</span>' : ''}
-                                    ${c.balasan ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold">Sudah Dibalas</span>' : ''}
-                                </div>
-                                <div class="text-xs text-slate-500 mt-0.5">${s ? s.nama : 'Siswa'} (${s ? s.kelas : '-'}) • ${c.tanggal}</div>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                                <button onclick="openBalasCurhatModal('${c.id}')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-reply"></i> ${c.balasan ? 'Edit Balasan' : 'Balas'}
-                                </button>
-                                <button onclick="toggleReadCurhat('${c.id}')" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50">${c.read ? 'Tandai Belum' : 'Tandai Dibaca'}</button>
-                            </div>
+            const list = (db.curhat || []).filter(c => allowedIds.has(c.siswaId));
+            document.getElementById('curhat-list').innerHTML = list.length ? list.map(c => {
+                const s = db.siswa.find(x => x.id === c.siswaId);
+                return `<div class="p-4 rounded-2xl border ${c.read ? 'border-slate-200 bg-white' : 'border-teal-300 bg-teal-50/40'} space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="text-sm font-bold text-slate-800">${c.topik} ${!c.read ? '<span class="ml-1 px-2 py-0.5 text-[10px] rounded-full bg-rose-500 text-white">Baru</span>' : ''}</div>
+                            <div class="text-[11px] text-slate-500">${s ? s.nama : 'Siswa'} (${s ? s.kelas : '-'}) • ${c.tanggal}</div>
                         </div>
-                        <p class="text-sm text-slate-700 mt-3">${c.pesan}</p>
-                        ${c.balasan ? `
-                            <div class="mt-3 p-3.5 rounded-xl bg-teal-50/70 border border-teal-200/80">
-                                <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-teal-800">
-                                    <span><i class="fa-solid fa-user-tie mr-1"></i> Balasan ${c.balasanOleh || 'Guru BK'}</span>
-                                    <span class="font-normal text-slate-500">${c.balasanTanggal || ''}</span>
-                                </div>
-                                <p class="text-xs sm:text-sm text-slate-700 mt-1">${c.balasan}</p>
-                            </div>
-                        ` : ''}
-                    </div>`;
-                }).join('')
-                : '<p class="text-center text-slate-400 text-xs py-8">Belum ada pesan curhat untuk rombel Anda.</p>';
+                        <div class="flex gap-1.5 shrink-0">
+                            <button onclick="openBalasCurhatModal('${c.id}')" class="px-3 py-1 rounded-lg bg-teal-600 text-white text-xs font-semibold hover:bg-teal-700"><i class="fa-solid fa-reply mr-1"></i>Balas</button>
+                            <button onclick="toggleReadCurhat('${c.id}')" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">${c.read ? 'Belum Dibaca' : 'Tandai Dibaca'}</button>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-700">${c.pesan}</p>
+                    ${c.balasan ? `<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900"><b>Balasan (${c.balasanOleh || 'Guru BK'}):</b> ${c.balasan}</div>` : ''}
+                </div>`;
+            }).join('') : `<div class="text-center text-slate-400 text-xs py-6">Belum ada curhat masuk.</div>`;
         }
+
+        // ==================== PORTAL SISWA HELPERS ====================
+        const KAIH_LABELS = [
+            ['bangunPagi', 'Bangun Pagi'],
+            ['beribadah', 'Beribadah'],
+            ['olahraga', 'Berolahraga'],
+            ['makanSehat', 'Makan Sehat & Bergizi'],
+            ['belajar', 'Gemar Belajar'],
+            ['bermasyarakat', 'Bermasyarakat'],
+            ['tidurCepat', 'Tidur Cepat']
+        ];
+        function getActivePortalSiswa() {
+            if (!currentUser) return null;
+            return db.siswa.find(s => s.nis === currentUser.username || s.nis === currentUser.nip) || null;
+        }
+        function initStudentPortalForUser(user) {
+            const tglEl = document.getElementById('sp-kaih-tanggal');
+            if (tglEl && !tglEl.value) tglEl.value = new Date().toISOString().split('T')[0];
+            switchStudentTab('kaih');
+            loadStudentKaihForm();
+            renderStudentCurhatHistory();
+        }
+        function switchStudentTab(tab) {
+            document.getElementById('sp-panel-kaih').classList.toggle('hidden', tab !== 'kaih');
+            document.getElementById('sp-panel-curhat').classList.toggle('hidden', tab !== 'curhat');
+            document.getElementById('sp-tab-kaih').className = tab === 'kaih' ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 text-white shadow-sm transition flex items-center justify-center gap-2' : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-50 transition flex items-center justify-center gap-2';
+            document.getElementById('sp-tab-curhat').className = tab === 'curhat' ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 text-white shadow-sm transition flex items-center justify-center gap-2' : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-50 transition flex items-center justify-center gap-2';
+        }
+        function loadStudentKaihForm() {
+            const s = getActivePortalSiswa();
+            const tgl = document.getElementById('sp-kaih-tanggal').value || new Date().toISOString().split('T')[0];
+            const entry = s ? getKaihEntry(tgl, s.id) : {};
+            document.getElementById('sp-kaih-checklist').innerHTML = KAIH_LABELS.map(([k, label]) => `
+                <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-emerald-50/40 cursor-pointer text-xs font-semibold text-slate-700">
+                    <input type="checkbox" id="sp-kaih-${k}" ${entry[k] ? 'checked' : ''} class="w-4 h-4 accent-emerald-600 rounded">
+                    <span>${label}</span>
+                </label>`).join('');
+            document.getElementById('sp-kaih-catatan').value = entry.catatan || '';
+        }
+        function submitStudentKaih() {
+            const s = getActivePortalSiswa();
+            if (!s) return showToast('Data siswa tidak ditemukan.', 'error');
+            const tgl = document.getElementById('sp-kaih-tanggal').value || new Date().toISOString().split('T')[0];
+            if (!db.kaih) db.kaih = {};
+            if (!db.kaih[tgl]) db.kaih[tgl] = {};
+            const entry = { catatan: document.getElementById('sp-kaih-catatan').value.trim() };
+            KAIH_KEYS.forEach(k => {
+                const el = document.getElementById('sp-kaih-' + k);
+                entry[k] = el ? el.checked : false;
+            });
+            db.kaih[tgl][s.id] = entry;
+            saveDB();
+            showToast('Jurnal KAIH kamu berhasil disimpan!');
+        }
+        function submitStudentCurhat(e) {
+            e.preventDefault();
+            const s = getActivePortalSiswa();
+            if (!s) return showToast('Data siswa tidak ditemukan.', 'error');
+            db.curhat.unshift({
+                id: 'c' + Date.now(),
+                siswaId: s.id,
+                topik: document.getElementById('sp-curhat-topik').value.trim(),
+                pesan: document.getElementById('sp-curhat-pesan').value.trim(),
+                tanggal: new Date().toISOString().split('T')[0],
+                read: false
+            });
+            saveDB();
+            document.getElementById('sp-curhat-topik').value = '';
+            document.getElementById('sp-curhat-pesan').value = '';
+            renderStudentCurhatHistory();
+            showToast('Curhat berhasil dikirim ke Guru BK.');
+        }
+        function renderStudentCurhatHistory() {
+            const s = getActivePortalSiswa();
+            const box = document.getElementById('sp-curhat-history');
+            if (!box || !s) return;
+            const list = (db.curhat || []).filter(c => c.siswaId === s.id);
+            box.innerHTML = list.length ? list.map(c => `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1">
+                    <div class="text-xs font-bold text-slate-800">${c.topik} <span class="font-normal text-slate-400">• ${c.tanggal}</span></div>
+                    <p class="text-xs text-slate-600">${c.pesan}</p>
+                    ${c.balasan ? `<div class="mt-1.5 p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800"><b>Balasan Guru BK:</b> ${c.balasan}</div>` : '<div class="text-[11px] text-amber-600 font-medium">Menunggu balasan Guru BK</div>'}
+                </div>`).join('') : `<div class="text-xs text-slate-400 text-center py-3">Belum ada riwayat curhat.</div>`;
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            sessionStorage.removeItem(SESSION_KEY);
+            document.getElementById('app-wrapper').classList.add('hidden');
+            document.getElementById('sidebar').classList.add('hidden');
+            document.getElementById('sidebar').classList.remove('flex');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        function logoutStudentPortal() {
+            handleLogout();
+            document.getElementById('student-portal-screen').classList.add('hidden');
+        }
+
+        function initApp() {
+            loadDB();
+            syncStudentUsers(false);
+            const kaihTgl = document.getElementById('kaih-tanggal');
+            if (kaihTgl && !kaihTgl.value) kaihTgl.value = new Date().toISOString().split('T')[0];
+
+            const savedSession = sessionStorage.getItem(SESSION_KEY);
+            if (savedSession) {
+                try {
+                    const user = JSON.parse(savedSession);
+                    if (user && user.role === 'Siswa') {
+                        currentUser = user;
+                        document.getElementById('login-screen').classList.add('hidden');
+                        document.getElementById('student-portal-screen').classList.remove('hidden');
+                        document.getElementById('sp-student-info').textContent = `${user.nama} • NIS: ${user.username} • Kelas ${user.rombel}`;
+                        return;
+                    } else if (user) {
+                        showAppForUser(user);
+                        return;
+                    }
+                } catch (e) {}
+            }
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+
+        // ==================== LOGIN HELPERS ====================
+        function switchLoginMode(mode) {
+            const tabGuru = document.getElementById('login-tab-guru');
+            const tabSiswa = document.getElementById('login-tab-siswa');
+            const formGuru = document.getElementById('login-form');
+            const formSiswa = document.getElementById('student-login-form');
+            const demoBox = document.getElementById('guru-demo-box');
+            const errBox = document.getElementById('login-error');
+            if (errBox) errBox.classList.add('hidden');
+
+            if (mode === 'siswa') {
+                tabSiswa.className = 'py-2 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-sm transition';
+                tabGuru.className = 'py-2 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-700 transition';
+                formGuru.classList.add('hidden');
+                formSiswa.classList.remove('hidden');
+                if (demoBox) demoBox.classList.add('hidden');
+            } else {
+                tabGuru.className = 'py-2 rounded-lg text-xs font-bold bg-white text-teal-700 shadow-sm transition';
+                tabSiswa.className = 'py-2 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-700 transition';
+                formSiswa.classList.add('hidden');
+                formGuru.classList.remove('hidden');
+                if (demoBox) demoBox.classList.remove('hidden');
+            }
+        }
+
+        function fillDemo(username, password) {
+            switchLoginMode('guru');
+            const uEl = document.getElementById('login-username');
+            const pEl = document.getElementById('login-password');
+            if (uEl) uEl.value = username;
+            if (pEl) pEl.value = password;
+        }
+
+        function fillStudentDemo(nis, password) {
+            switchLoginMode('siswa');
+            const nEl = document.getElementById('login-nis');
+            const pEl = document.getElementById('login-student-password');
+            if (nEl) nEl.value = nis;
+            if (pEl) pEl.value = password;
+        }
+
         function openBalasCurhatModal(id) {
             const c = db.curhat.find(x => x.id === id);
             if (!c) return;
@@ -2431,24 +2140,23 @@
             document.getElementById('modal-pemetaan-title').textContent = id ? 'Edit Pemetaan Masalah' : 'Tambah Pemetaan Masalah';
             if (id) {
                 const p = db.pemetaan.find(x => x.id === id);
-                document.getElementById('pm-id').value = p.id;
-                document.getElementById('pm-tanggal').value = p.tanggal;
-                document.getElementById('pm-siswa').value = p.siswaId;
-                document.getElementById('pm-bidang').value = p.bidang;
-                document.getElementById('pm-urgensi').value = p.urgensi;
-                document.getElementById('pm-status').value = p.status;
-                document.getElementById('pm-masalah').value = p.masalah;
-                document.getElementById('pm-faktor').value = p.faktor || '';
-                document.getElementById('pm-tindak').value = p.tindakLanjut;
+                if (p) {
+                    document.getElementById('pm-id').value = p.id;
+                    document.getElementById('pm-tanggal').value = p.tanggal || '';
+                    document.getElementById('pm-siswa').value = p.siswaId || '';
+                    document.getElementById('pm-bidang').value = p.bidang || 'Pribadi';
+                    document.getElementById('pm-urgensi').value = p.urgensi || 'Sedang';
+                    document.getElementById('pm-status').value = p.status || 'Baru';
+                    document.getElementById('pm-masalah').value = p.masalah || '';
+                    document.getElementById('pm-faktor').value = p.faktor || '';
+                    document.getElementById('pm-tindak').value = p.tindakLanjut || '';
+                }
             } else {
-                document.getElementById('pm-id').value = '';
+                ['pm-id', 'pm-masalah', 'pm-faktor', 'pm-tindak'].forEach(i => document.getElementById(i).value = '');
                 document.getElementById('pm-tanggal').value = new Date().toISOString().split('T')[0];
                 document.getElementById('pm-bidang').value = 'Pribadi';
-                document.getElementById('pm-urgensi').value = 'Ringan';
+                document.getElementById('pm-urgensi').value = 'Sedang';
                 document.getElementById('pm-status').value = 'Baru';
-                document.getElementById('pm-masalah').value = '';
-                document.getElementById('pm-faktor').value = '';
-                document.getElementById('pm-tindak').value = '';
             }
             openModal('modal-pemetaan');
         }
@@ -2780,6 +2488,50 @@
         }
 
         // ==================== KONTROL USER (ADMIN) ====================
+        function syncStudentUsers(notify = false) {
+            if (!Array.isArray(db.siswa)) return;
+            let addedCount = 0;
+            let updatedCount = 0;
+
+            db.siswa.forEach(s => {
+                if (!s.nis) return;
+                const existing = users.find(u => u.role === 'Siswa' && (u.username === s.nis || u.nip === s.nis));
+                if (!existing) {
+                    users.push({
+                        id: 'u_s_' + s.id,
+                        username: s.nis,
+                        password: '123',
+                        nama: s.nama,
+                        nip: s.nis,
+                        role: 'Siswa',
+                        rombel: s.kelas,
+                        active: true
+                    });
+                    addedCount++;
+                } else {
+                    if (existing.nama !== s.nama || existing.rombel !== s.kelas) {
+                        existing.nama = s.nama;
+                        existing.rombel = s.kelas;
+                        updatedCount++;
+                    }
+                }
+            });
+
+            if (addedCount > 0 || updatedCount > 0) {
+                saveUsers();
+            }
+            if (notify) {
+                renderUsers();
+                if (addedCount > 0) {
+                    showToast(`${addedCount} akun siswa baru dibuat dari Data Siswa (password awal: 123).`);
+                } else if (updatedCount > 0) {
+                    showToast(`${updatedCount} akun siswa diperbarui sesuai Data Siswa.`);
+                } else {
+                    showToast('Semua Data Siswa sudah memiliki akun login.');
+                }
+            }
+        }
+
         function renderUsers() {
             const staffUsers = users.filter(u => u.role !== 'Siswa');
             const studentUsers = users.filter(u => u.role === 'Siswa');
